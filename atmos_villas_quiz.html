@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legion Real Estate — Проверка знаний: Atmos Villas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1a1a1a;
+    --panel:#232323;
+    --panel2:#2a2a2a;
+    --gold:#c9a961;
+    --gold-dark:#9C7D51;
+    --text:#f0ece2;
+    --text-dim:#a8a29a;
+    --good:#7cb88f;
+    --bad:#c97a6b;
+    --warn:#c9a961;
+    --border:#3a3733;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    padding:24px 16px 60px;
+  }
+  .wrap{max-width:720px;margin:0 auto;}
+  header{text-align:center;margin-bottom:28px;}
+  h1{
+    font-family:'Playfair Display',serif;
+    color:var(--gold);
+    font-size:24px;
+    margin:0 0 8px;
+    letter-spacing:.3px;
+  }
+  .subtitle{color:var(--text-dim);font-size:14px;line-height:1.5;}
+  .published{color:var(--text-dim);font-size:12px;margin-top:6px;opacity:.8;}
+  .blocks-legend{
+    display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px;
+  }
+  .legend-item{
+    font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);
+    color:var(--text-dim);
+  }
+
+  /* Login screen */
+  .login-card{
+    background:var(--panel);
+    border:1px solid var(--gold-dark);
+    border-radius:12px;
+    padding:32px 24px;
+    text-align:center;
+  }
+  .login-card h2{
+    font-family:'Playfair Display',serif;
+    color:var(--gold);
+    font-size:19px;
+    margin:0 0 14px;
+  }
+  .login-hint{color:var(--text-dim);font-size:13px;line-height:1.6;margin-bottom:20px;}
+  .login-input{
+    width:100%;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:12px 14px;
+    border-radius:8px;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+    margin-bottom:8px;
+  }
+  .login-input:focus{outline:none;border-color:var(--gold-dark);}
+  .login-error{color:var(--bad);font-size:12.5px;margin-bottom:10px;display:none;text-align:left;}
+  .login-error.show{display:block;}
+
+  .progress-bar{
+    height:4px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:20px 0 4px;
+    display:none;
+  }
+  .progress-fill{height:100%;background:var(--gold);width:0%;transition:width .3s;}
+  .progress-label{font-size:12px;color:var(--text-dim);text-align:right;margin-bottom:20px;display:none;}
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:24px 22px;
+    margin-bottom:18px;
+  }
+  .block-tag{
+    display:inline-block;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    color:var(--gold);
+    border:1px solid var(--gold-dark);
+    padding:3px 10px;
+    border-radius:20px;
+    margin-bottom:14px;
+  }
+  .q-type{
+    font-size:11px;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;
+  }
+  .q-title{
+    font-size:17px;line-height:1.5;margin:0 0 6px;font-weight:600;
+  }
+  .q-context{
+    font-size:14px;color:var(--text-dim);line-height:1.6;margin-bottom:16px;
+    background:var(--panel2);border-left:3px solid var(--gold-dark);padding:12px 14px;border-radius:6px;
+    white-space:pre-line;
+  }
+  .options{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
+  .option{
+    text-align:left;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:13px 16px;
+    border-radius:8px;
+    font-size:14.5px;
+    cursor:pointer;
+    line-height:1.45;
+    transition:border-color .15s, background .15s;
+    font-family:'Inter',sans-serif;
+  }
+  .option:hover{border-color:var(--gold-dark);}
+  .option.correct{border-color:var(--good);background:rgba(124,184,143,.12);}
+  .option.incorrect{border-color:var(--bad);background:rgba(201,122,107,.12);}
+  .option:disabled{cursor:default;}
+
+  .open-textarea{
+    width:100%;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:13px 14px;
+    border-radius:8px;
+    font-size:14.5px;
+    font-family:'Inter',sans-serif;
+    min-height:110px;
+    resize:vertical;
+    margin-bottom:12px;
+  }
+  .open-textarea:focus{outline:none;border-color:var(--gold-dark);}
+  .open-textarea:disabled{opacity:.7;}
+
+  .feedback{
+    font-size:13.5px;line-height:1.6;padding:12px 14px;border-radius:8px;margin-top:6px;display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.ok{background:rgba(124,184,143,.1);border:1px solid rgba(124,184,143,.35);}
+  .feedback.no{background:rgba(201,122,107,.1);border:1px solid rgba(201,122,107,.35);}
+  .feedback.warn{background:rgba(201,169,97,.1);border:1px solid rgba(201,169,97,.35);}
+  .attempts-note{font-size:12px;color:var(--text-dim);margin-top:8px;display:none;}
+  .attempts-note.show{display:block;}
+
+  .nav-row{display:flex;justify-content:space-between;margin-top:18px;}
+  .btn{
+    font-family:'Inter',sans-serif;
+    background:transparent;
+    border:1px solid var(--gold-dark);
+    color:var(--gold);
+    padding:10px 20px;
+    border-radius:8px;
+    font-size:14px;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .btn:hover{background:rgba(201,169,97,.1);}
+  .btn:disabled{opacity:.3;cursor:default;}
+  .btn.primary{background:var(--gold);color:#1a1a1a;border-color:var(--gold);}
+  .btn.primary:hover{background:#dab975;}
+
+  .result-card{
+    background:var(--panel);
+    border:1px solid var(--gold-dark);
+    border-radius:12px;
+    padding:32px 24px;
+    text-align:center;
+    display:none;
+  }
+  .result-card.active{display:block;}
+  .result-score{
+    font-family:'Playfair Display',serif;
+    font-size:40px;color:var(--gold);margin:6px 0;
+  }
+  .result-msg{color:var(--text-dim);font-size:14px;margin-bottom:14px;line-height:1.6;}
+  .result-open{color:var(--text-dim);font-size:13.5px;margin-bottom:16px;}
+  .result-breakdown{
+    text-align:left;background:var(--panel2);border-radius:8px;padding:16px 18px;margin:18px 0;font-size:13.5px;
+  }
+  .result-breakdown div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);}
+  .result-breakdown div:last-child{border-bottom:none;}
+  .save-status{font-size:12px;color:var(--text-dim);margin-top:10px;}
+
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:16px;flex-wrap:wrap;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--border);}
+  .dot.done{background:var(--gold-dark);}
+  .dot.current{background:var(--gold);}
+  .dot.open-type{border-radius:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Проверка знаний · Atmos Villas</h1>
+    <div class="subtitle">По итогам обучающей встречи с застройщиком — виллы на Пангане (Таиланд)</div>
+    <div class="published">Опубликовано 02.12.2026</div>
+    <div class="blocks-legend">
+      <span class="legend-item">🏝 Проект и локация</span>
+      <span class="legend-item">🏗 Стройка и документы</span>
+      <span class="legend-item">💰 Цены и оплата</span>
+      <span class="legend-item">📈 Управление и доходность</span>
+      <span class="legend-item">💬 Работа с клиентом</span>
+    </div>
+  </header>
+
+  <div class="login-card" id="loginScreen">
+    <h2>Введите email, чтобы начать</h2>
+    <div class="login-hint">15 вопросов (13 закрытых + 2 открытых с AI-оценкой) · ориентировочно 12–15 минут.<br>По email считаются попытки прохождения и сохраняется статистика.<br>С 3-й попытки правильные ответы подсвечиваются сразу.</div>
+    <input type="email" class="login-input" id="emailInput" placeholder="you@legion.com" autocomplete="email">
+    <div class="login-error" id="loginError">Введите корректный email.</div>
+    <button class="btn primary" id="startBtn" onclick="startQuiz()" style="width:100%;">Начать проверку</button>
+  </div>
+
+  <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">Вопрос 1 из 15</div>
+  <div class="dots" id="dots"></div>
+
+  <div id="quizArea"></div>
+
+  <div class="result-card" id="resultCard">
+    <div class="q-type">Результат</div>
+    <div class="result-score" id="resultScore">0 / 13</div>
+    <div class="result-msg" id="resultMsg"></div>
+    <div class="result-open" id="resultOpen"></div>
+    <div class="result-breakdown" id="resultBreakdown"></div>
+    <div class="result-breakdown" id="wrongQuestionsBox" style="display:none;"></div>
+    <button class="btn primary" onclick="restartQuiz()">Пройти ещё раз</button>
+    <div class="save-status" id="saveStatus"></div>
+  </div>
+</div>
+
+<script>
+// ====== ИНФРАСТРУКТУРА (тот же воркер и та же таблица, что и остальные тесты) ======
+const AI_PROXY_URL = "https://biom-quiz-proxy.legionrealestate95.workers.dev";
+const STATS_URL = "https://script.google.com/macros/s/AKfycbwgCDWwGVDCy020Y0OpQPiDG9PZ2mKCD55V6hHA-bB3Z1H4SEsBhZWkLvoB8O7NKQCZ/exec";
+const QUIZ_NAME = "Atmos Villas (Панган, Таиланд)";
+
+const questions = [
+ {
+  "kind": "closed",
+  "block": "🏝 Проект и локация",
+  "type": "Вопрос",
+  "title": "Какого размера проект Atmos Villas и что сейчас доступно?",
+  "context": "",
+  "options": [
+   "Участок 3200 м², 8 вилл, свободны все участки, но только под трёхспальные",
+   "Участок 3200 м², 8 вилл, свободно 5 участков под одно-, двух- и трёхспальные виллы",
+   "Участок 8000 м², 20 вилл, свободно 5 участков под любые виллы",
+   "Участок 3200 м², 8 вилл, свободно 3 участка, только односпальные виллы"
+  ],
+  "correct": 1,
+  "explain": "На участке 3200 м² всего 8 вилл; 3 уже проданы и строятся (на участке 2 отделка, на 8 стены, на 1 фундамент), свободно 5 участков. Участок №3 один из лучших (367 м²). Трёхспальные виллы желательно ставить на участки 5 и 7. (Дмитрий, @17:58; Александр, @21:45)"
+ },
+ {
+  "kind": "closed",
+  "block": "🏝 Проект и локация",
+  "type": "Кейс",
+  "title": "Клиент спрашивает: «Панган — это как Гили?» Что вы ответите?",
+  "context": "",
+  "options": [
+   "Да, такой же маленький остров, где нет байков и больниц",
+   "Да, но на Пангане только отели и кондо, частных вилл почти нет",
+   "Нет, это остров с кондо как в Бангкоке и международным аэропортом на острове",
+   "Нет: большой остров с больницами, международной школой, ресторанами, в основном виллы"
+  ],
+  "correct": 3,
+  "explain": "Гили можно пройти за час, там почти ничего нет. Панган большой: от края до края около часа на машине, есть несколько больниц (в том числе International Pangan Hospital) и международная школа, кондо там меньше 1%, в основном виллы. Серьёзные случаи везут на Самуи (20 минут на пароме); до аэропорта Самуи около 40 минут. (Дмитрий, @12:14; Макс, @15:08; Александр, @14:13)"
+ },
+ {
+  "kind": "closed",
+  "block": "🏝 Проект и локация",
+  "type": "Кейс",
+  "title": "Клиент спрашивает, насколько близко пляж и можно ли там купаться. Что вы ответите?",
+  "context": "",
+  "options": [
+   "3–5 минут на байке, пешком около 15; участки не видовые, купаться везде можно",
+   "Пляж в 50 метрах от виллы, участки с видом на море, купаться нельзя",
+   "Пляж в 25 минутах на байке, пешком до него добраться нельзя",
+   "Выход на пляж через территорию проекта, до океана около 100 метров"
+  ],
+  "correct": 0,
+  "explain": "От виллы около 3–5 минут на байке до пляжа, пешком около 15 минут по короткой дороге (Google Maps показал 1,7 км). Участки не видовые. На Пангане купаться можно с любой стороны острова, вода чистая; пляжей в радиусе 10 минут несколько. (Дмитрий, @17:58 и @47:11; Макс, @17:38)"
+ },
+ {
+  "kind": "closed",
+  "block": "🏗 Стройка и документы",
+  "type": "Вопрос",
+  "title": "Каковы сроки, оплата и гарантии на строительство виллы?",
+  "context": "",
+  "options": [
+   "Срок 6 месяцев, 3 платежа, гарантия 1 год на всё",
+   "Срок 10–11 месяцев, 3 платежа, гарантия 5 лет на отделку, 2 на структуру",
+   "Срок 10–11 месяцев, 9 этапов оплаты, гарантия 2 года на отделку, 5 на структуру",
+   "Срок 18 месяцев, оплата 50/50, гарантия 2 года на всё"
+  ],
+  "correct": 2,
+  "explain": "Срок фиксируется в контракте (около 10–11 месяцев; основная часть делается за 4–5 месяцев, остальное отделка, коммуникации, ландшафт). За просрочку застройщик платит пеню. Оплата в 9 этапов по завершении каждого. Контракт напрямую с тайской строительной компанией. Гарантия 2 года на отделку и интерьер и 5 лет на структуру (фундамент, колонны, перекрытие). (Александр, @25:03; Дмитрий, @26:11; @29:15)"
+ },
+ {
+  "kind": "closed",
+  "block": "🏗 Стройка и документы",
+  "type": "Вопрос",
+  "title": "Как оформлена земля под виллой?",
+  "context": "",
+  "options": [
+   "Лизхолд 30 лет, прямой договор на свой участок, переоформление после 1-го платежа",
+   "Фрихолд через тайскую компанию, покупатель владеет долей в ней",
+   "Лизхолд 30 лет через номинальную компанию, договор остаётся у застройщика",
+   "Лизхолд 90 лет с гарантированным продлением по фиксированной цене"
+  ],
+  "correct": 0,
+  "explain": "Земля в лизхолде на 30 лет (до 2056 года): прямой контракт с владельцем на конкретный участок, с координатами, дорогой и зоной водяных танков. После первого платежа договор переоформляют на покупателя в земельном департаменте (замена стороны в договоре). Налог на переоформление около 17 тыс. бат делится 50/50. Виллой клиент владеет (blue book), земля арендуется. (Дмитрий, @41:23; Александр, @42:03; @1:00:26–1:01:14)"
+ },
+ {
+  "kind": "closed",
+  "block": "🏗 Стройка и документы",
+  "type": "Кейс",
+  "title": "Клиент спрашивает: «Что будет через 30 лет, продлят ли аренду?» Что вы ответите?",
+  "context": "",
+  "options": [
+   "Продление гарантировано по фиксированной цене и прописано в контракте",
+   "Продления нет вообще, после 30 лет дом сносят без компенсации",
+   "Продление автоматическое и гарантировано тайским законом",
+   "Гарантировать нельзя: продление на рыночных условиях, считать доход за 30 лет"
+  ],
+  "correct": 3,
+  "explain": "Гарантировать продление нельзя ни в Таиланде, ни здесь; если кто-то вписывает гарантию в контракт, договор могут признать недействительным. Есть договорённость с собственником, но через 30 лет собственник может измениться. Продление на рыночных условиях. В контракте зафиксировано, что по окончании срока строения принадлежат владельцу земли. Рекомендация: клиенту говорить именно «30 лет» и считать доходность за этот срок. (Дмитрий, @52:05 и @1:05:18; Александр, @52:32 и @53:03)"
+ },
+ {
+  "kind": "closed",
+  "block": "🏗 Стройка и документы",
+  "type": "Вопрос",
+  "title": "Что будет, если клиент не оплатит очередной платёж за землю?",
+  "context": "",
+  "options": [
+   "Землю сразу забирает застройщик, вилла переходит к нему",
+   "2 месяца на оплату; затем платит застройщик, если и он нет, землю берёт владелец",
+   "Контракт аннулируется сразу, вилла остаётся клиенту, землю он теряет",
+   "Дают 12 месяцев, затем виллу выставляют на торги без права выкупа"
+  ],
+  "correct": 1,
+  "explain": "Клиенту даётся окно 2 месяца. После этого право оплаты переходит к застройщику: он может оплатить за клиента, и контракт перезаключается с ним. Если и застройщик не платит, землю забирает владелец. Здание остаётся в собственности покупателя, но Макс уточнил: на землю вокруг дома владелец получает права, обязан дать только проход к вилле. (Александр, @1:02:02–1:04:42; Дмитрий, @1:05:18; Макс, @1:06:59)"
+ },
+ {
+  "kind": "closed",
+  "block": "💰 Цены и оплата",
+  "type": "Вопрос",
+  "title": "Какие цены на виллы и что в них входит?",
+  "context": "",
+  "options": [
+   "Около $120 / $150 / $190 тыс. (1-, 2-, 3-спальная), без мебели",
+   "Около $162 / $192 / $231 тыс., мебель оплачивается отдельно",
+   "Около $162 / $192 / $231 тыс., с полной мебелировкой и техникой",
+   "Около $200 / $240 / $300 тыс., с мебелью и землёй на 30 лет"
+  ],
+  "correct": 2,
+  "explain": "В батах: 5,24 / 6,23 / 7,49 млн; по курсу на момент встречи около $162 / $192 / $231 тыс. (курс плавающий). В цену входит полная меблировка и техника как на рендерах. В цену также включены первые три года аренды земли; с землёй за 30 лет односпальная выходит около $200 тыс. (Дмитрий, @23:58; Александр, @25:03; Роман Ш., @54:05)"
+ },
+ {
+  "kind": "closed",
+  "block": "💰 Цены и оплата",
+  "type": "Вопрос",
+  "title": "Какой минимальный первый взнос?",
+  "context": "",
+  "options": [
+   "Около $15 тыс. депозита, земля регистрируется после сдачи виллы",
+   "Около $50 тыс. (30% цены), землю оплачивают в конце стройки",
+   "Около $5 тыс. депозита, землю клиент оплачивает отдельно в конце",
+   "Около $32 тыс.: $5 тыс. депозит и $27 тыс. за землю, участок на клиента"
+  ],
+  "correct": 3,
+  "explain": "Минимальный первый взнос около $32 тыс.: депозит 150 тыс. бат (около $5 тыс.) и платёж за землю около $27 тыс. После этого участок регистрируется на клиента, затем начинается стройка с поэтапной оплатой. (Александр, @53:26; Дмитрий, @50:17)"
+ },
+ {
+  "kind": "closed",
+  "block": "💰 Цены и оплата",
+  "type": "Кейс",
+  "title": "Клиент спрашивает, сколько всего стоит земля и как её платить. Что вы ответите?",
+  "context": "",
+  "options": [
+   "Раз в 3 года около $5 тыс., за 30 лет около $43 тыс., можно платить вперёд",
+   "Раз в год около $5 тыс., всего около $150 тыс. за 30 лет",
+   "Одна выплата $27 тыс., дальше земля бесплатна все 30 лет",
+   "Раз в 3 года только лично в департаменте, вперёд платить нельзя"
+  ],
+  "correct": 0,
+  "explain": "Аренда около 45 тыс. бат в год (меньше $1,5 тыс.), платёж раз в 3 года примерно $5 тыс., за 30 лет около $43 тыс. (с небольшой индексацией). Платить можно переводом или наличными, платёж может сделать третье лицо, можно платить вперёд на несколько лет. Первые 3 года входят в цену виллы. (Дмитрий, @54:49–57:00; Макс, @54:22)"
+ },
+ {
+  "kind": "closed",
+  "block": "📈 Управление и доходность",
+  "type": "Вопрос",
+  "title": "Кто управляет виллами после сдачи?",
+  "context": "",
+  "options": [
+   "Обязательно Atmos, комиссия 10% от дохода",
+   "Любая УК на выбор клиента; Atmos рекомендует Five Star под ключ",
+   "Только Five Star, другие УК запрещены условиями контракта",
+   "Управление входит в цену на 5 лет без комиссии для клиента"
+  ],
+  "correct": 1,
+  "explain": "Atmos не навязывает УК: клиент выбирает любую и сам заключает договор. Рекомендуют Five Star: она берёт на себя аренду земли, ремонты, обслуживание, а выплаты можно настроить через Airbnb со сплитом или банковским переводом. Базовые вещи вроде воды и гарантийного ремонта обеспечивает строительная компания. Для сравнения прозвучало, что другие УК берут 15–20%. (Александр, @43:24; @58:38; Дмитрий, @59:01)"
+ },
+ {
+  "kind": "closed",
+  "block": "📈 Управление и доходность",
+  "type": "Вопрос",
+  "title": "Как говорить клиенту о доходности и как её считать?",
+  "context": "",
+  "options": [
+   "Прописана гарантия 14% на 3 года, подтверждена контрактом",
+   "Гарантия 10% на год, дальше прогноз около 20% в год",
+   "Гарантий нет; ориентир 10–12%, считать от вложенного, аренду земли как расход",
+   "Гарантий нет; считать от цены с землёй за 30 лет без учёта аренды"
+  ],
+  "correct": 2,
+  "explain": "Гарантированной доходности нет. Макс советует уверенно ориентировать на 10–12%, хотя застройщики называют 14–15%. Александр рекомендует считать доходность от суммы, вложенной до получения виллы (около $162 тыс. за односпальную), а аренду земли (45 тыс. бат в год) учитывать как расход. Отдельная презентация по доходности есть. (Макс, @1:13:06 и @1:14:25; Александр, @57:38; @59:56)"
+ },
+ {
+  "kind": "closed",
+  "block": "📈 Управление и доходность",
+  "type": "Кейс",
+  "title": "Клиент спрашивает: «Зачем лизхолд на 30 лет, если на Пхукете можно купить кондо во фрихолд?» Что вы ответите?",
+  "context": "",
+  "options": [
+   "Кондо на Пхукете выгоднее по всем параметрам, лизхолд хуже",
+   "У кондо ROI около 5–7% и тяжёлая перепродажа; тут вилла с участком и выше доход",
+   "Кондо на Пхукете стоят меньше $100 тыс. с доходностью около 15%",
+   "На Пангане нет ограничений на застройку, цены вырастут быстрее"
+  ],
+  "correct": 1,
+  "explain": "По словам Макса, у кондо во фрихолд на Пхукете ROI около 5–7%, но это навсегда; вторичный рынок перегружен, кондо трудно перепродать, особенно за $150–200 тыс. На Пангане, наоборот, около 50% острова — зелёная зона и национальный парк, строить больше нельзя; здесь клиент получает свою виллу с участком 3–4 сотки и бассейном. (Макс, @1:17:42–1:18:43)"
+ },
+ {
+  "kind": "open",
+  "block": "💬 Работа с клиентом",
+  "type": "Открытый вопрос",
+  "title": "Клиент говорит: «Лизхолд всего на 30 лет, продление не гарантировано и дом потом переходит владельцу земли. Зачем платить $190–230 тыс. за такую виллу?» Что вы ответите, опираясь на факты со встречи?",
+  "context": "Дайте развёрнутый ответ клиенту (3–5 предложений).",
+  "rubric": "Критерии хорошего ответа: (1) честно признаёт условия: 30 лет, продление не гарантировано (на рыночных условиях), по окончании срока строения принадлежат владельцу земли, и не обещает обратного; (2) понимает, что клиента беспокоит срок владения и возврат вложений, и отвечает на это, предлагая считать доходность именно за 30 лет; (3) объясняет, за что платит клиент: своя вилла с участком 3–4 сотки и бассейном, полная меблировка и техника, прямой контракт с владельцем на конкретный участок, дешёвая аренда земли (около 45 тыс. бат в год), поэтапная оплата в 9 этапов, гарантия 2 года на отделку и 5 лет на структуру; (4) говорит о доходности осторожно: гарантий нет, ориентир 10–12%, считать от вложенного до получения виллы и учитывать аренду земли как расход; (5) при необходимости сравнивает с кондо на Пхукете (ROI около 5–7%, тяжёлая перепродажа) без выдуманных цифр; (6) честно говорит, что проект не для тех, кому нужно бессрочное владение. Снижает балл: обещание продления, гарантированная доходность, выдуманные цифры, замалчивание условия про дом после 30 лет. Шкала 0-3, проходной балл 2."
+ },
+ {
+  "kind": "open",
+  "block": "💬 Работа с клиентом",
+  "type": "Открытый вопрос",
+  "title": "Клиент говорит: «Это первый проект застройщика, из 8 вилл продано только 3. Что, если продажи остановятся: достроят ли мой дом?» Что вы ответите, опираясь на факты со встречи?",
+  "context": "Дайте развёрнутый ответ клиенту (3–5 предложений).",
+  "rubric": "Критерии хорошего ответа: (1) признаёт, что это первый проект застройщика и что вопрос обоснованный, не уходит от него; (2) объясняет структуру: каждый участок — отдельный дом, клиент платит в 9 этапов по завершении каждого этапа, его деньги не идут на другие виллы, контракт напрямую с тайской строительной компанией, срок фиксируется и за просрочку пеня; (3) приводит слова застройщика: достроят все виллы сами в любом случае, две виллы оставят себе для аренды, до конца января хотят продать минимум три, финансирование стройки есть; (4) называет проверяемые факты: три виллы уже строятся (на разных стадиях), скважина пробурена и насос стоит, дорогу заказали (задержка из-за сезона дождей), можно показать реальные фото и посмотреть объект; (5) честно оговаривает риски: источник финансирования подробно не раскрыт, ускорение строительства зависит от продаж, шум и пыль на ранних этапах могут влиять на сдачу соседних вилл; (6) не гарантирует достройку и не обещает больше, чем сказал застройщик. Снижает балл: гарантии без подтверждения, критика застройщика без фактов, уход от вопроса. Шкала 0-3, проходной балл 2."
+ }
+];
+
+let current = 0;
+let selectedAnswers = new Array(questions.length).fill(null);
+let firstSelectedAnswers = new Array(questions.length).fill(null);
+let attemptsCount = new Array(questions.length).fill(0);
+let revealed = new Array(questions.length).fill(false);
+let openAnswers = new Array(questions.length).fill(null);
+let openScores = new Array(questions.length).fill(null);
+let openFeedbacks = new Array(questions.length).fill(null);
+let openAnswered = new Array(questions.length).fill(false);
+
+let userEmail = "";
+let attemptNumber = 1;
+let revealMode = false;
+
+const loginScreen = document.getElementById('loginScreen');
+const progressBar = document.getElementById('progressBar');
+const progressLabel = document.getElementById('progressLabel');
+const quizArea = document.getElementById('quizArea');
+const progressFill = document.getElementById('progressFill');
+const dotsEl = document.getElementById('dots');
+const resultCard = document.getElementById('resultCard');
+
+function isValidEmail(v){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+}
+
+async function startQuiz(){
+  const emailInput = document.getElementById('emailInput');
+  const err = document.getElementById('loginError');
+  const email = emailInput.value.trim().toLowerCase();
+
+  if(!isValidEmail(email)){
+    err.classList.add('show');
+    return;
+  }
+  err.classList.remove('show');
+  userEmail = email;
+
+  const startBtn = document.getElementById('startBtn');
+  startBtn.disabled = true;
+  startBtn.textContent = 'Загружаю…';
+
+  try{
+    const res = await fetch(STATS_URL + '?email=' + encodeURIComponent(userEmail) + '&quiz=' + encodeURIComponent(QUIZ_NAME));
+    const data = await res.json();
+    attemptNumber = (data.attempts || 0) + 1;
+  } catch(e2){
+    attemptNumber = 1;
+  }
+
+  revealMode = attemptNumber >= 3;
+
+  loginScreen.style.display = 'none';
+  progressBar.style.display = 'block';
+  progressLabel.style.display = 'block';
+
+  renderQuestion();
+}
+
+function buildDots(){
+  dotsEl.innerHTML = '';
+  questions.forEach((q,i)=>{
+    const d = document.createElement('div');
+    const isDone = q.kind === 'open' ? openAnswered[i] : selectedAnswers[i]!==null;
+    d.className = 'dot' + (q.kind === 'open' ? ' open-type' : '') + (isDone ? ' done' : '') + (i===current ? ' current':'');
+    dotsEl.appendChild(d);
+  });
+}
+
+function updateProgress(){
+  progressFill.style.width = ((current+1)/questions.length*100) + '%';
+  progressLabel.textContent = 'Вопрос ' + (current+1) + ' из ' + questions.length;
+  buildDots();
+}
+
+function renderQuestion(){
+  quizArea.innerHTML = '';
+  resultCard.classList.remove('active');
+  const q = questions[current];
+  if(q.kind === 'open'){ renderOpenQuestion(q); } else { renderClosedQuestion(q); }
+  updateProgress();
+}
+
+function buildNavRow(){
+  const nav = document.createElement('div');
+  nav.className = 'nav-row';
+  const prevBtn = document.createElement('button');
+  prevBtn.className = 'btn';
+  prevBtn.textContent = '← Назад';
+  prevBtn.disabled = current===0;
+  prevBtn.onclick = ()=>{ current--; renderQuestion(); };
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'btn primary';
+  nextBtn.id = 'nextBtn';
+  nextBtn.textContent = current===questions.length-1 ? 'Завершить' : 'Далее →';
+  nextBtn.onclick = ()=>{
+    if(current===questions.length-1){ showResults(); }
+    else { current++; renderQuestion(); }
+  };
+  nav.appendChild(prevBtn);
+  nav.appendChild(nextBtn);
+  return nav;
+}
+
+function renderClosedQuestion(q){
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const tag = document.createElement('div');
+  tag.className = 'block-tag';
+  tag.textContent = q.block;
+  card.appendChild(tag);
+
+  const qtype = document.createElement('div');
+  qtype.className = 'q-type';
+  qtype.textContent = q.type + ' · Вопрос ' + (current+1) + ' из ' + questions.length;
+  card.appendChild(qtype);
+
+  const title = document.createElement('div');
+  title.className = 'q-title';
+  title.textContent = q.title;
+  card.appendChild(title);
+
+  if(q.context){
+    const ctx = document.createElement('div');
+    ctx.className = 'q-context';
+    ctx.textContent = q.context;
+    card.appendChild(ctx);
+  }
+
+  const opts = document.createElement('div');
+  opts.className = 'options';
+  q.options.forEach((optText, idx)=>{
+    const b = document.createElement('button');
+    b.className = 'option';
+    b.textContent = optText;
+    b.onclick = ()=>handleAnswer(idx);
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+  fb.id = 'feedback';
+  card.appendChild(fb);
+
+  const note = document.createElement('div');
+  note.className = 'attempts-note';
+  note.id = 'attemptsNote';
+  card.appendChild(note);
+
+  card.appendChild(buildNavRow());
+  quizArea.appendChild(card);
+
+  if(selectedAnswers[current]!==null){ restoreClosedState(); }
+  document.getElementById('nextBtn').disabled = selectedAnswers[current]===null;
+}
+
+function renderOpenQuestion(q){
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const tag = document.createElement('div');
+  tag.className = 'block-tag';
+  tag.textContent = q.block;
+  card.appendChild(tag);
+
+  const qtype = document.createElement('div');
+  qtype.className = 'q-type';
+  qtype.textContent = q.type + ' · Вопрос ' + (current+1) + ' из ' + questions.length;
+  card.appendChild(qtype);
+
+  const title = document.createElement('div');
+  title.className = 'q-title';
+  title.textContent = q.title;
+  card.appendChild(title);
+
+  if(q.context){
+    const ctx = document.createElement('div');
+    ctx.className = 'q-context';
+    ctx.textContent = q.context;
+    card.appendChild(ctx);
+  }
+
+  const ta = document.createElement('textarea');
+  ta.className = 'open-textarea';
+  ta.id = 'openInput';
+  ta.placeholder = 'Напишите ответ клиенту здесь…';
+  if(openAnswers[current]) ta.value = openAnswers[current];
+  card.appendChild(ta);
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'btn primary';
+  checkBtn.id = 'checkBtn';
+  checkBtn.textContent = 'Проверить ответ (AI)';
+  checkBtn.onclick = checkOpenAnswer;
+  card.appendChild(checkBtn);
+
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+  fb.id = 'feedback';
+  card.appendChild(fb);
+
+  card.appendChild(buildNavRow());
+  quizArea.appendChild(card);
+
+  if(openAnswered[current]){
+    ta.disabled = true;
+    checkBtn.style.display = 'none';
+    const fbEl = document.getElementById('feedback');
+    if(openScores[current] !== null){
+      fbEl.className = 'feedback show ' + (openScores[current] >= 2 ? 'ok' : 'warn');
+      fbEl.innerHTML = '<b>Оценка AI: ' + openScores[current] + '/3</b><br>' + openFeedbacks[current];
+    } else {
+      fbEl.className = 'feedback show warn';
+      fbEl.textContent = openFeedbacks[current] || 'Не оценено автоматически.';
+    }
+  }
+  document.getElementById('nextBtn').disabled = !openAnswered[current];
+}
+
+function handleAnswer(idx){
+  const q = questions[current];
+  const optButtons = document.querySelectorAll('.option');
+  const isCorrect = idx === q.correct;
+
+  if(selectedAnswers[current]===null || !revealed[current]){
+    attemptsCount[current]++;
+  }
+  if(firstSelectedAnswers[current]===null){
+    firstSelectedAnswers[current] = idx;
+  }
+  selectedAnswers[current] = idx;
+
+  const fb = document.getElementById('feedback');
+  const note = document.getElementById('attemptsNote');
+
+  if(isCorrect){
+    optButtons[idx].classList.add('correct');
+    optButtons.forEach((b,i)=>{ if(i!==idx) b.disabled = true; });
+    fb.className = 'feedback show ok';
+    fb.textContent = '✓ Верно. ' + q.explain;
+    revealed[current] = true;
+  } else {
+    optButtons[idx].classList.add('incorrect');
+    optButtons[idx].disabled = true;
+
+    if(attemptsCount[current] >= 3 || revealMode){
+      optButtons[q.correct].classList.add('correct');
+      optButtons.forEach(b=>b.disabled = true);
+      fb.className = 'feedback show ok';
+      fb.textContent = '✓ Правильный ответ выделен. ' + q.explain;
+      revealed[current] = true;
+    } else {
+      fb.className = 'feedback show no';
+      fb.textContent = 'Не совсем. Попробуйте ещё раз.';
+      note.className = 'attempts-note show';
+      note.textContent = 'Попытка ' + attemptsCount[current] + ' из 3';
+    }
+  }
+
+  document.getElementById('nextBtn').disabled = false;
+  buildDots();
+}
+
+function restoreClosedState(){
+  const q = questions[current];
+  const optButtons = document.querySelectorAll('.option');
+  const fb = document.getElementById('feedback');
+  const note = document.getElementById('attemptsNote');
+  const chosen = selectedAnswers[current];
+
+  if(revealed[current]){
+    optButtons[q.correct].classList.add('correct');
+    optButtons.forEach(b=>b.disabled = true);
+    fb.className = 'feedback show ok';
+    fb.textContent = (chosen===q.correct ? '✓ Верно. ' : '✓ Правильный ответ выделен. ') + q.explain;
+  } else if(chosen!==null){
+    optButtons[chosen].classList.add('incorrect');
+    optButtons[chosen].disabled = true;
+    fb.className = 'feedback show no';
+    fb.textContent = 'Не совсем. Попробуйте ещё раз.';
+    note.className = 'attempts-note show';
+    note.textContent = 'Попытка ' + attemptsCount[current] + ' из 3';
+  }
+}
+
+async function checkOpenAnswer(){
+  const q = questions[current];
+  const ta = document.getElementById('openInput');
+  const text = ta.value.trim();
+  if(!text){
+    alert('Сначала напишите ответ.');
+    return;
+  }
+  openAnswers[current] = text;
+
+  const btn = document.getElementById('checkBtn');
+  btn.disabled = true;
+  btn.textContent = 'Проверяю…';
+
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback show warn';
+  fb.textContent = 'Отправляю ответ на AI-проверку…';
+
+  try{
+    const promptText = "Ты проверяешь открытый ответ брокера в тесте по проекту Atmos Villas, Legion Real Estate.\n\n" +
+      q.rubric + "\n\n" +
+      'Ответ брокера:\n"""\n' + text + '\n"""\n\n' +
+      'Оцени ответ по критериям выше. Верни ТОЛЬКО JSON без markdown-разметки и без преамбулы, в формате:\n' +
+      '{"score": число от 0 до 3, "passed": true или false (true если score >= 2), "feedback": "короткий комментарий на русском 2-3 предложения — что засчитано, чего не хватает или что стоит поправить"}';
+
+    const response = await fetch(AI_PROXY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: [ { role: "user", content: promptText } ]
+      })
+    });
+    const data = await response.json();
+    const textBlock = data.content.find(b => b.type === "text");
+    const cleaned = textBlock.text.replace(/```json|```/g, "").trim();
+    const parsed = JSON.parse(cleaned);
+
+    openScores[current] = parsed.score;
+    openFeedbacks[current] = parsed.feedback;
+    openAnswered[current] = true;
+
+    fb.className = 'feedback show ' + (parsed.score >= 2 ? 'ok' : 'warn');
+    fb.innerHTML = '<b>Оценка AI: ' + parsed.score + '/3</b><br>' + parsed.feedback;
+
+    ta.disabled = true;
+    btn.style.display = 'none';
+    document.getElementById('nextBtn').disabled = false;
+    buildDots();
+  } catch(err){
+    fb.className = 'feedback show no';
+    fb.textContent = 'Не получилось проверить автоматически (возможно, страница открыта не с GitHub Pages, где настроен доступ). Ответ сохранён — можно продолжить дальше.';
+    btn.disabled = false;
+    btn.textContent = 'Проверить ответ (AI)';
+    openAnswered[current] = true;
+    openScores[current] = null;
+    openFeedbacks[current] = 'Не оценено автоматически — требуется ручная проверка.';
+    document.getElementById('nextBtn').disabled = false;
+    buildDots();
+  }
+}
+
+async function showResults(){
+  quizArea.innerHTML = '';
+  resultCard.classList.add('active');
+
+  let firstTryCount = 0;
+  let closedTotal = 0;
+  let openTotal = 0;
+  let openMax = 0;
+  const blockStats = {};
+
+  questions.forEach((q,i)=>{
+    if(!blockStats[q.block]) blockStats[q.block] = {total:0, firstTry:0};
+    if(q.kind === 'closed'){
+      closedTotal++;
+      blockStats[q.block].total++;
+      const gotFirstTry = attemptsCount[i]===1 && selectedAnswers[i]===q.correct;
+      if(gotFirstTry) firstTryCount++;
+      if(gotFirstTry) blockStats[q.block].firstTry++;
+    } else {
+      openMax += 3;
+      if(openScores[i] !== null) openTotal += openScores[i];
+    }
+  });
+
+  document.getElementById('resultScore').textContent = firstTryCount + ' / ' + closedTotal;
+
+  const pct = Math.round(firstTryCount/closedTotal*100);
+  let msg = '';
+  if(pct >= 85) msg = 'Отличный результат по закрытым вопросам.';
+  else if(pct >= 60) msg = 'Хороший результат, но есть темы, которые стоит повторить.';
+  else msg = 'Стоит ещё раз пройти материал по проекту — многое ещё не закрепилось.';
+  document.getElementById('resultMsg').textContent = 'С первой попытки правильно: ' + firstTryCount + ' из ' + closedTotal + ' (' + pct + '%). ' + msg;
+  document.getElementById('resultOpen').textContent = 'По открытым вопросам: ' + openTotal + ' из ' + openMax + ' баллов (AI-оценка).';
+
+  const breakdown = document.getElementById('resultBreakdown');
+  breakdown.innerHTML = '';
+  Object.keys(blockStats).forEach(block=>{
+    const s = blockStats[block];
+    if(s.total === 0) return;
+    const row = document.createElement('div');
+    row.innerHTML = '<span>' + block + '</span><span>' + s.firstTry + ' / ' + s.total + '</span>';
+    breakdown.appendChild(row);
+  });
+
+  progressFill.style.width = '100%';
+  progressLabel.textContent = 'Готово';
+
+  // ---- Детализация по каждому вопросу: что ответили, с какой попытки, где ошиблись ----
+  const questionDetails = questions.map((q,i)=>{
+    if(q.kind === 'closed'){
+      const chosenIdx = selectedAnswers[i];
+      const firstIdx = firstSelectedAnswers[i];
+      const gotFirstTry = attemptsCount[i]===1 && chosenIdx===q.correct;
+      return {
+        num: i+1,
+        block: q.block,
+        title: q.title,
+        type: 'closed',
+        correctFirstTry: gotFirstTry,
+        attempts: attemptsCount[i],
+        chosenAnswer: chosenIdx!==null ? q.options[chosenIdx] : '',
+        firstWrongAnswer: (firstIdx!==null && firstIdx!==q.correct) ? q.options[firstIdx] : '',
+        correctAnswer: q.options[q.correct]
+      };
+    } else {
+      return {
+        num: i+1,
+        block: q.block,
+        title: q.title,
+        type: 'open',
+        score: openScores[i],
+        answer: openAnswers[i] || '',
+        feedback: openFeedbacks[i] || ''
+      };
+    }
+  });
+
+  // Вопрос считается "проблемным", если закрытый не взят с первой попытки,
+  // либо открытый оценён ниже проходного балла (или не оценён вовсе)
+  const wrongDetails = questionDetails.filter(d =>
+    (d.type === 'closed' && !d.correctFirstTry) ||
+    (d.type === 'open' && (d.score === null || d.score < 2))
+  );
+  const wrongQuestionsSummary = wrongDetails
+    .map(d => {
+      if(d.type === 'closed'){
+        return 'Вопрос ' + d.num + ' (' + d.block + '): ' + d.title +
+          ' — выбран неверный ответ: «' + d.firstWrongAnswer + '»' +
+          ' (правильный: «' + d.correctAnswer + '»)';
+      } else {
+        return 'Вопрос ' + d.num + ' (' + d.block + '): ' + d.title +
+          ' — ответ брокера: «' + d.answer + '»' +
+          ' (оценка AI: ' + (d.score !== null ? d.score + '/3' : 'не оценено') + ')';
+      }
+    })
+    .join(' || ');
+
+  // Показать список проблемных вопросов прямо на экране результата
+  const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const wrongBox = document.getElementById('wrongQuestionsBox');
+  wrongBox.style.display = 'block';
+  if(wrongDetails.length > 0){
+    wrongBox.innerHTML = '<div style="font-weight:600;color:var(--gold);margin-bottom:8px;">Стоит повторить:</div>' +
+      wrongDetails.map(d => {
+        const extra = d.type === 'closed'
+          ? 'Выбрано неверно: «' + escapeHtml(d.firstWrongAnswer) + '»'
+          : 'Ваш ответ: «' + escapeHtml(d.answer) + '»<br>Оценка AI: ' + (d.score !== null ? d.score + '/3' : 'не оценено');
+        return '<div style="display:block;border-bottom:1px solid var(--border);padding:6px 0;text-align:left;">' +
+          '<b>Вопрос ' + d.num + '</b> · ' + d.block + '<br><span style="color:var(--text-dim);">' + d.title + '</span>' +
+          '<br><span style="color:var(--text-dim);font-size:12.5px;">' + extra + '</span></div>';
+      }).join('');
+  } else {
+    wrongBox.innerHTML = '<div style="color:var(--good);text-align:center;">Ошибок нет — все вопросы закрыты с первой попытки или на проходной балл.</div>';
+  }
+
+  // Save to stats sheet
+  const saveStatus = document.getElementById('saveStatus');
+  saveStatus.textContent = 'Сохраняю результат…';
+  try{
+    const openIdxs = [];
+    questions.forEach((q,i)=>{ if(q.kind==='open') openIdxs.push(i); });
+
+    await fetch(STATS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        email: userEmail,
+        quiz: QUIZ_NAME,
+        attempt: attemptNumber,
+        mcqScore: firstTryCount,
+        mcqPercent: pct,
+        open1Answer: openAnswers[openIdxs[0]] || "",
+        open1Score: openScores[openIdxs[0]] !== null ? openScores[openIdxs[0]] : "",
+        open2Answer: openAnswers[openIdxs[1]] || "",
+        open2Score: openScores[openIdxs[1]] !== null ? openScores[openIdxs[1]] : "",
+        wrongQuestions: wrongQuestionsSummary,
+        questionDetails: JSON.stringify(questionDetails)
+      })
+    });
+    saveStatus.textContent = 'Результат сохранён в статистику.';
+  } catch(e){
+    saveStatus.textContent = 'Не удалось сохранить результат в статистику (соединение). Попробуйте пройти тест ещё раз позже.';
+  }
+}
+
+function restartQuiz(){
+  current = 0;
+  selectedAnswers = new Array(questions.length).fill(null);
+  firstSelectedAnswers = new Array(questions.length).fill(null);
+  attemptsCount = new Array(questions.length).fill(0);
+  revealed = new Array(questions.length).fill(false);
+  openAnswers = new Array(questions.length).fill(null);
+  openScores = new Array(questions.length).fill(null);
+  openFeedbacks = new Array(questions.length).fill(null);
+  openAnswered = new Array(questions.length).fill(false);
+  loginScreen.style.display = 'block';
+  progressBar.style.display = 'none';
+  progressLabel.style.display = 'none';
+  quizArea.innerHTML = '';
+  resultCard.classList.remove('active');
+  dotsEl.innerHTML = '';
+  document.getElementById('startBtn').disabled = false;
+  document.getElementById('startBtn').textContent = 'Начать проверку';
+}
+</script>
+</body>
+</html>
