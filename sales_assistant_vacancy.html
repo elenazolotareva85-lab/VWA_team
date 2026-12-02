@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Legion Sales Assistant</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: same system as the SMM vacancy page. One reading column, ocean-ink hero with a "price list -> check -> base -> offer" pipeline motif */
+:root{
+  --bg:#F5F7F6; --surface:#FFFFFF; --ink:#13201F; --muted:#56635F; --line:#DCE3E0;
+  --ocean:#0E5E5A; --ocean-ink:#0B2E2C; --sand:#B8863A; --sand-soft:#F1E7D6;
+  --on-dark:#EEF4F2; --on-dark-muted:#A9BCB7;
+  --display:"Unbounded","Manrope",system-ui,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1514; --surface:#14201F; --ink:#E6EEEC; --muted:#9AABA7; --line:#24312F;
+  --ocean:#4FB3AA; --ocean-ink:#08201E; --sand:#D7AA5E; --sand-soft:#2A2418;
+  --on-dark:#EEF4F2; --on-dark-muted:#A9BCB7; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1514; --surface:#14201F; --ink:#E6EEEC; --muted:#9AABA7; --line:#24312F;
+  --ocean:#4FB3AA; --ocean-ink:#08201E; --sand:#D7AA5E; --sand-soft:#2A2418;
+  --on-dark:#EEF4F2; --on-dark-muted:#A9BCB7; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:clamp(22px,3.4vw,30px);font-weight:700}
+h3{font-size:17px;font-weight:500}
+h4{margin:6px 0 0;font-size:15px;font-weight:700}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--sand)}
+a{color:var(--ocean)}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:4px}
+
+/* Hero */
+.hero{background:var(--ocean-ink);color:var(--on-dark);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{padding-block:56px 48px;display:grid;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+.brand i{width:10px;height:10px;background:var(--sand);display:inline-block;transform:rotate(45deg)}
+.hero h1{font-size:clamp(28px,5.4vw,48px);font-weight:700;max-width:18ch}
+.hero .lead{color:var(--on-dark-muted);font-size:18px;max-width:58ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(238,244,242,.25);border-radius:999px;padding:6px 14px;font-size:14px}
+
+/* Pipeline motif */
+.reel{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+.reel div{height:6px;border-radius:3px;background:rgba(238,244,242,.18)}
+.reel div:nth-child(2){background:var(--sand)}
+.reel-labels{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:12px;color:var(--on-dark-muted)}
+.reel-labels span:nth-child(2){color:var(--sand);font-weight:700}
+
+/* Sections */
+section{padding-block:56px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.head{display:grid;gap:10px;margin-bottom:28px}
+.head p{color:var(--muted);max-width:62ch}
+
+.duties{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 32px}
+.duty{display:grid;gap:6px;align-content:start;min-width:0}
+.duty h3::before{content:"";display:block;width:24px;height:2px;background:var(--ocean);margin-bottom:12px}
+.duty p{color:var(--muted);font-size:15px}
+
+.req{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.req ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.req li{padding-left:22px;position:relative}
+.req li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--ocean)}
+.req .nice li::before{background:transparent;border:1.5px solid var(--sand)}
+.req h3{margin-bottom:14px}
+
+.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.offer div{background:var(--sand-soft);border-radius:10px;padding:20px;display:grid;gap:6px;align-content:start;min-width:0}
+.offer p{color:var(--muted);font-size:15px}
+
+.formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.format{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;gap:10px;align-content:start;min-width:0}
+.format .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ocean)}
+.format p{color:var(--muted);font-size:15px}
+.note{margin-top:16px;color:var(--muted);font-size:14px}
+
+/* Process */
+.steps{list-style:none;margin:0;padding:0;display:grid}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding-block:16px;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps .n{font-family:var(--display);font-size:20px;color:var(--sand);font-variant-numeric:tabular-nums}
+.steps strong{display:block}
+.steps span.d{color:var(--muted);font-size:15px}
+
+/* Test task */
+.task-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+button{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:8px;padding:10px 18px;background:var(--ocean);color:#fff;cursor:pointer}
+:root[data-theme="dark"] button{color:var(--ocean-ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button{color:var(--ocean-ink)}}
+button:hover{filter:brightness(1.08)}
+.parts{display:grid;gap:14px}
+.part{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;display:grid;gap:12px;min-width:0}
+.part header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.part .time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.part ol,.part ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.part blockquote{margin:0;padding:10px 14px;border-left:3px solid var(--sand);background:var(--sand-soft);border-radius:0 6px 6px 0;font-style:italic}
+.part .src{font-size:13px;color:var(--muted)}
+.part .files{font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.tbl.wide th{white-space:nowrap}
+.send{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.send > div{display:grid;gap:8px;align-content:start;min-width:0}
+.send ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.toast{font-size:13px;color:var(--ocean);font-weight:600}
+
+footer{padding-block:32px;color:var(--muted);font-size:13px}
+
+@media (max-width:640px){
+  .req,.send{grid-template-columns:1fr}
+  .hero .wrap{padding-block:40px 36px}
+  section{padding-block:44px}
+  .part{padding:18px 16px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .reel div:nth-child(2){animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.55}}
+}
+</style>
+</head><body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><i></i>Legion Real Estate</div>
+    <div class="eyebrow">Вакансия · удалённо</div>
+    <h1>Ассистент отдела продаж</h1>
+    <p class="lead">Ищем человека, на котором держится информация отдела продаж: актуальная база объектов, связь с застройщиками и быстрые ответы брокерам, чтобы они могли спокойно продавать.</p>
+    <div class="chips">
+      <span class="chip">База объектов</span><span class="chip">Застройщики</span><span class="chip">Встречи и фоллоапы</span><span class="chip">Инвестиционная недвижимость</span>
+    </div>
+    <div>
+      <div class="reel" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+      <div class="reel-labels"><span>прайс</span><span>сверка</span><span>база</span><span>ответ брокеру</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Задача</div>
+        <h2>Чем предстоит заниматься</h2>
+        <p>Legion продаёт инвестиционную недвижимость на Бали, Пхукете и других рынках. Брокеры работают с инвесторами с чеком от $100K, и каждая цифра в их предложении должна быть верной. Ваша задача сделать так, чтобы у отдела всегда были точные данные под рукой.</p>
+      </div>
+      <div class="duties">
+        <div class="duty"><h3>Поиск объектов под запрос</h3><p>Подбирать объекты под бюджет, цель и критерии клиента: локация, срок сдачи, доходность, расстояние до моря.</p></div>
+        <div class="duty"><h3>Упаковка офферов</h3><p>Оформлять подборки и коммерческие предложения так, чтобы клиент понял суть за минуту, а все цифры были верными.</p></div>
+        <div class="duty"><h3>База объектов</h3><p>Вести и обновлять базу: цены, условия оплаты, площади, статусы юнитов. Поддерживать рабочие таблицы отдела в порядке.</p></div>
+        <div class="duty"><h3>Работа с застройщиками</h3><p>Запрашивать и сверять информацию, мониторить их каналы, писать анонсы для команды, давать обратную связь по зарегистрированным клиентам.</p></div>
+        <div class="duty"><h3>Поддержка брокеров</h3><p>Быстро отвечать на запросы по объектам и условиям, создавать рабочие чаты с партнёрами.</p></div>
+        <div class="duty"><h3>Встречи и фоллоапы</h3><p>Организовывать встречи, сохранять записи в Google Drive и рассылать итоги с договорённостями.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Кого ищем</div>
+        <h2>Что для нас важно</h2>
+      </div>
+      <div class="req">
+        <div>
+          <h3>Обязательно</h3>
+          <ul>
+            <li>Опыт ассистентом, координатором или в поддержке отдела продаж от 1 года</li>
+            <li>Внимательность к деталям: замечаете, когда цифры в двух источниках не совпадают</li>
+            <li>Уверенная работа с таблицами, CRM или Notion</li>
+            <li>Грамотный русский, чёткая деловая переписка</li>
+            <li>Стабильный интернет и возможность быть на связи в рабочее время</li>
+          </ul>
+        </div>
+        <div class="nice">
+          <h3>Будет плюсом</h3>
+          <ul>
+            <li>Английский: переписка с застройщиками</li>
+            <li>Опыт в недвижимости, особенно на рынке Бали или Пхукета</li>
+            <li>Умение оформлять подборки и предложения в Canva или Figma</li>
+            <li>Использование AI-инструментов в работе</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Что предлагаем</div>
+        <h2>Почему с нами интересно</h2>
+      </div>
+      <div class="offer">
+        <div><h3>Конкурентная оплата</h3><p>Обсуждаем индивидуально по итогам знакомства.</p></div>
+        <div><h3>Известное агентство</h3><p>Одна из ведущих компаний на рынке недвижимости Бали, работаем на нескольких международных рынках.</p></div>
+        <div><h3>Разнообразные задачи</h3><p>Данные, переговоры с застройщиками, упаковка предложений, организация процессов.</p></div>
+        <div><h3>Видимая польза</h3><p>Ваша работа напрямую влияет на скорость и качество сделок отдела.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Формат работы</div>
+        <h2>Как устроена работа</h2>
+      </div>
+      <div class="formats">
+        <div class="format"><div class="tag">Занятость</div><h3>Полный день</h3><p>Работа по задачам отдела продаж с понятными приоритетами.</p></div>
+        <div class="format"><div class="tag">Где</div><h3>Удалённо</h3><p>Из любой точки мира, с учётом часового пояса команды.</p></div>
+        <div class="format"><div class="tag">Связь</div><h3>На связи в рабочие часы</h3><p>Брокеру важно получить ответ быстро, особенно перед встречей с клиентом.</p></div>
+      </div>
+      <p class="note">В отклике укажите ваш часовой пояс и ожидания по оплате.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Как проходит отбор</div>
+        <h2>Пять шагов до старта</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1</span><div><strong>Отклик и переписка</strong><span class="d">Резюме, часовой пояс, ожидания по оплате и дата, когда готовы начать.</span></div></li>
+        <li><span class="n">2</span><div><strong>Тестовое задание</strong><span class="d">Около 2,5–3 часов работы, срок сдачи 48 часов. Задание ниже на этой странице.</span></div></li>
+        <li><span class="n">3</span><div><strong>Знакомство с HR</strong><span class="d">Встреча на 20–25 минут: разбираем ваше тестовое, знакомимся с вашим опытом.</span></div></li>
+        <li><span class="n">4</span><div><strong>Встреча с руководителем</strong><span class="d">Говорим о деталях работы и ваших навыках: как вы работаете с данными, застройщиками и брокерами.</span></div></li>
+        <li><span class="n">5</span><div><strong>Решение</strong><span class="d">Возвращаемся с ответом в конкретный срок и обсуждаем условия.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="test">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Тестовое задание</div>
+        <h2>Покажите, как вы работаете с данными</h2>
+        <p>Вы ассистент отдела продаж. Вам пришли материалы от двух застройщиков и запрос от брокера. Проекты вымышленные, но ситуация типичная для нашей работы.</p>
+      </div>
+      <div class="task-bar">
+        <div class="meta"><span>≈ 2,5–3 часа</span><span>Срок: 48 часов</span><span>5 частей</span></div>
+        <div style="display:flex;gap:12px;align-items:center"><span class="toast" id="toast" role="status"></span><button id="copyTask" type="button">Скопировать задание</button></div>
+      </div>
+
+      <div class="parts" id="taskText">
+        <article class="part">
+          <header><h3>Материалы. Застройщик А: Nusa Living</h3><span class="time">исходные данные</span></header>
+          <p>Проект Seaview Residence, Berawa, Бали.</p>
+          <p class="files">Файлы застройщика: <a href="materials/nusa-living-price-list.pdf" target="_blank" rel="noopener">Прайс-лист (PDF)</a> · <a href="materials/nusa-living-brochure.pdf" target="_blank" rel="noopener">Брошюра (PDF)</a></p>
+          <h4>Прайс-лист (PDF, 01.11.2026)</h4>
+          <div class="tbl"><table>
+            <thead><tr><th>Юнит</th><th>Тип</th><th>Площадь</th><th>Цена</th><th>Статус</th></tr></thead>
+            <tbody>
+              <tr><td>A-101</td><td>1BR</td><td>42 м²</td><td>$139 000</td><td>Available</td></tr>
+              <tr><td>A-204</td><td>1BR</td><td>48 м²</td><td>$162 000</td><td>Available</td></tr>
+              <tr><td>A-305</td><td>2BR</td><td>78 м²</td><td>$215 000</td><td>Available</td></tr>
+              <tr><td>A-306</td><td>2BR</td><td>74 м² (living area)</td><td>$198 000</td><td>Available</td></tr>
+            </tbody>
+          </table></div>
+          <h4>Брошюра проекта (PDF, 15.11.2026)</h4>
+          <ul>
+            <li>400 м до пляжа</li>
+            <li>Сдача: Q3 2027</li>
+            <li>План оплаты: 30% при бронировании, 40% в процессе строительства, 30% при сдаче</li>
+            <li>Expected ROI: 8% per year</li>
+            <li>Страница Availability: юниты A-204 и A-305 отмечены как SOLD</li>
+            <li>Планировка 2BR (A-306): 74 m² total, including 12 m² terrace</li>
+          </ul>
+        </article>
+
+        <article class="part">
+          <header><h3>Материалы. Застройщик Б: Tropica Development</h3><span class="time">исходные данные</span></header>
+          <p>Проект Green Hills Villas, Buduk, Бали.</p>
+          <p class="files">Файл застройщика: <a href="materials/tropica-development-brochure.pdf" target="_blank" rel="noopener">Брошюра (PDF)</a></p>
+          <h4>Брошюра (PDF, 05.11.2026)</h4>
+          <ul>
+            <li>3 км до пляжа (10 минут на байке)</li>
+            <li>Сдача: Q1 2028</li>
+            <li>План оплаты: 50% при бронировании, 50% при сдаче</li>
+            <li>Leasehold 25 лет</li>
+            <li>Управляющая компания: 20% от дохода с аренды</li>
+          </ul>
+          <div class="tbl"><table>
+            <thead><tr><th>Юнит</th><th>Тип</th><th>Площадь</th><th>Цена</th><th>Статус</th></tr></thead>
+            <tbody>
+              <tr><td>B-07</td><td>1BR villa</td><td>60 м²</td><td>$149 000</td><td>Available</td></tr>
+              <tr><td>B-12</td><td>2BR villa</td><td>95 м²</td><td>$175 000</td><td>Available</td></tr>
+              <tr><td>B-15</td><td>2BR villa</td><td>95 м²</td><td>$178 000</td><td>Sold</td></tr>
+            </tbody>
+          </table></div>
+          <h4>Сообщение менеджера застройщика в WhatsApp (20.11.2026)</h4>
+          <blockquote>Hi! Quick update: price for B-12 is now $184,000 starting this week. Other prices stay the same for now. Let me know if your clients are interested.</blockquote>
+        </article>
+
+        <article class="part">
+          <header><h3>Материалы. Запрос брокера</h3><span class="time">исходные данные</span></header>
+          <blockquote>Клиентка из Европы, бюджет $150–200K. Цель: сдавать в аренду. Хочет объект со сдачей не позже чем через 2 года. Принципиально рядом с морем. Подбери 2 варианта, у меня с ней Zoom послезавтра.</blockquote>
+        </article>
+
+        <article class="part">
+          <header><h3>Часть 1. База объектов</h3><span class="time">≈ 40 мин</span></header>
+          <ol>
+            <li>Внесите все объекты обоих застройщиков в таблицу с колонками: проект, застройщик, юнит, тип, площадь (жилая / общая), цена, план оплаты, статус, срок сдачи, расстояние до пляжа, форма собственности, комиссия управляющей компании, источник, дата данных, комментарий.</li>
+            <li>Отметьте все расхождения в данных между источниками и напишите, как бы вы их разрешили.</li>
+          </ol>
+        </article>
+
+        <article class="part">
+          <header><h3>Часть 2. Подборка для клиента</h3><span class="time">≈ 40 мин</span></header>
+          <p>Подготовьте подборку под запрос брокера: 1 страница или 3 слайда. Два подходящих юнита, ключевые цифры и почему они подходят клиентке. Оформление на ваше усмотрение.</p>
+        </article>
+
+        <article class="part">
+          <header><h3>Часть 3. Письмо застройщику на английском</h3><span class="time">≈ 15 мин</span></header>
+          <p>Напишите письмо одному или обоим застройщикам: запросите недостающую информацию и подтвердите найденные расхождения.</p>
+        </article>
+
+        <article class="part">
+          <header><h3>Часть 4. План рабочего дня</h3><span class="time">≈ 15 мин</span></header>
+          <p>Сейчас среда, 10:00. Вам одновременно пришли задачи. Расставьте их в порядке выполнения и кратко объясните логику (2–3 предложения на задачу).</p>
+          <ol>
+            <li>Брокер Анна: «В 12:00 Zoom с клиентом, срочно нужна подборка из 3 вилл до $300K. Готовой нет».</li>
+            <li>Брокер Макс: «Обнови статусы 5 юнитов в базе, когда будет время».</li>
+            <li>Застройщик прислал новый прайс, просит подтвердить получение и до конца дня прислать список вопросов по проекту.</li>
+            <li>Брокер Ирина: «Клиент готов бронировать сегодня! Нужны договор бронирования и реквизиты от застройщика».</li>
+            <li>Руководитель отдела продаж: к 17:00 нужен еженедельный отчёт по актуальности базы.</li>
+            <li>Брокер Макс: «Сделай обложку для презентации нового проекта к пятнице».</li>
+          </ol>
+        </article>
+
+        <article class="part">
+          <header><h3>Часть 5. Поиск застройщиков на Кипре</h3><span class="time">≈ 60 мин</span></header>
+          <p>Найдите 5 застройщиков вилл и домов в Ларнаке, Лимассоле и Пафосе (суммарно по трём городам) с объектами стоимостью до 500 000 €.</p>
+          <ul>
+            <li>Ищем именно виллы и дома, без апартаментов.</li>
+            <li>Предпочтение крупным и зарекомендовавшим себя девелоперам: в портфолио более трёх реализованных или текущих проектов.</li>
+            <li>Небольших застройщиков с ограниченным опытом и единичными проектами не берём.</li>
+          </ul>
+          <h4>Формат ответа</h4>
+          <div class="tbl"><table>
+            <thead><tr><th>Застройщик</th><th>Проект</th><th>Город</th><th>Цена</th><th>Ссылка на проект или презентация</th></tr></thead>
+            <tbody><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr></tbody>
+          </table></div>
+        </article>
+      </div>
+
+      <div class="send">
+        <div>
+          <h3>Что прислать</h3>
+          <ul>
+            <li>Одну ссылку на результат: Google Drive, Notion или Canva</li>
+            <li>Таблицу базы с отмеченными расхождениями</li>
+            <li>Подборку, письмо застройщику и план дня</li>
+            <li>Таблицу с 5 застройщиками на Кипре</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Что оцениваем</h3>
+          <ul>
+            <li>Точность данных и внимательность к расхождениям</li>
+            <li>Насколько подборка отвечает запросу клиента</li>
+            <li>Понятность и аккуратность оформления</li>
+            <li>Деловой английский</li>
+            <li>Логику приоритетов в рабочем дне</li>
+            <li>Умение искать и отбирать надёжных застройщиков под критерии</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Готовое задание отправьте рекрутеру, который прислал вам эту страницу. Если тестовое выполнено хорошо, пригласим вас на знакомство с HR, где вместе разберём вашу работу.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Legion Real Estate · Бали · Пхукет</div></footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('copyTask'),toast=document.getElementById('toast');
+  function text(){
+    var out=['Тестовое задание: Ассистент отдела продаж, Legion Real Estate','Время: около 2,5–3 часов. Срок сдачи: 48 часов.',''];
+    document.querySelectorAll('#taskText .part').forEach(function(p){
+      out.push(p.querySelector('h3').textContent+' ('+p.querySelector('.time').textContent+')');
+      p.querySelectorAll(':scope > p, :scope > h4, :scope > blockquote, :scope > ul > li, :scope > ol > li, tr').forEach(function(n){
+        if(n.tagName==='TR'){
+          out.push(Array.prototype.map.call(n.children,function(c){return c.textContent.trim()}).join(' | '));
+        }else if(n.tagName==='LI'){
+          out.push('- '+n.textContent.trim());
+        }else{
+          out.push(n.textContent.trim());
+        }
+      });
+      out.push('');
+    });
+    out.push('Что прислать: одну ссылку (Google Drive, Notion или Canva) с таблицей базы, подборкой, письмом застройщику, планом дня и таблицей застройщиков на Кипре.');
+    return out.join('\n');
+  }
+  btn.addEventListener('click',function(){
+    var t=text();
+    function done(m){toast.textContent=m;setTimeout(function(){toast.textContent=''},2500)}
+    function fallback(){
+      var r=document.createRange();r.selectNodeContents(document.getElementById('taskText'));
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);done('Текст выделен, нажмите Ctrl+C');
+    }
+    try{
+      navigator.clipboard.writeText(t).then(function(){done('Скопировано')},fallback);
+    }catch(e){fallback()}
+  });
+})();
+</script>
+
+</body></html>
