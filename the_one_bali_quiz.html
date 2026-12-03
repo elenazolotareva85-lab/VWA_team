@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legion Real Estate — Проверка знаний: The One Bali (Almal)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1a1a1a;
+    --panel:#232323;
+    --panel2:#2a2a2a;
+    --gold:#c9a961;
+    --gold-dark:#9C7D51;
+    --text:#f0ece2;
+    --text-dim:#a8a29a;
+    --good:#7cb88f;
+    --bad:#c97a6b;
+    --warn:#c9a961;
+    --border:#3a3733;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    padding:24px 16px 60px;
+  }
+  .wrap{max-width:720px;margin:0 auto;}
+  header{text-align:center;margin-bottom:28px;}
+  h1{
+    font-family:'Playfair Display',serif;
+    color:var(--gold);
+    font-size:24px;
+    margin:0 0 8px;
+    letter-spacing:.3px;
+  }
+  .subtitle{color:var(--text-dim);font-size:14px;line-height:1.5;}
+  .published{color:var(--text-dim);font-size:12px;margin-top:6px;opacity:.8;}
+  .blocks-legend{
+    display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px;
+  }
+  .legend-item{
+    font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);
+    color:var(--text-dim);
+  }
+
+  /* Login screen */
+  .login-card{
+    background:var(--panel);
+    border:1px solid var(--gold-dark);
+    border-radius:12px;
+    padding:32px 24px;
+    text-align:center;
+  }
+  .login-card h2{
+    font-family:'Playfair Display',serif;
+    color:var(--gold);
+    font-size:19px;
+    margin:0 0 14px;
+  }
+  .login-hint{color:var(--text-dim);font-size:13px;line-height:1.6;margin-bottom:20px;}
+  .login-input{
+    width:100%;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:12px 14px;
+    border-radius:8px;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+    margin-bottom:8px;
+  }
+  .login-input:focus{outline:none;border-color:var(--gold-dark);}
+  .login-error{color:var(--bad);font-size:12.5px;margin-bottom:10px;display:none;text-align:left;}
+  .login-error.show{display:block;}
+
+  .progress-bar{
+    height:4px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:20px 0 4px;
+    display:none;
+  }
+  .progress-fill{height:100%;background:var(--gold);width:0%;transition:width .3s;}
+  .progress-label{font-size:12px;color:var(--text-dim);text-align:right;margin-bottom:20px;display:none;}
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:24px 22px;
+    margin-bottom:18px;
+  }
+  .block-tag{
+    display:inline-block;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    color:var(--gold);
+    border:1px solid var(--gold-dark);
+    padding:3px 10px;
+    border-radius:20px;
+    margin-bottom:14px;
+  }
+  .q-type{
+    font-size:11px;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;
+  }
+  .q-title{
+    font-size:17px;line-height:1.5;margin:0 0 6px;font-weight:600;
+  }
+  .q-context{
+    font-size:14px;color:var(--text-dim);line-height:1.6;margin-bottom:16px;
+    background:var(--panel2);border-left:3px solid var(--gold-dark);padding:12px 14px;border-radius:6px;
+    white-space:pre-line;
+  }
+  .options{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
+  .option{
+    text-align:left;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:13px 16px;
+    border-radius:8px;
+    font-size:14.5px;
+    cursor:pointer;
+    line-height:1.45;
+    transition:border-color .15s, background .15s;
+    font-family:'Inter',sans-serif;
+  }
+  .option:hover{border-color:var(--gold-dark);}
+  .option.correct{border-color:var(--good);background:rgba(124,184,143,.12);}
+  .option.incorrect{border-color:var(--bad);background:rgba(201,122,107,.12);}
+  .option:disabled{cursor:default;}
+
+  .open-textarea{
+    width:100%;
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:13px 14px;
+    border-radius:8px;
+    font-size:14.5px;
+    font-family:'Inter',sans-serif;
+    min-height:110px;
+    resize:vertical;
+    margin-bottom:12px;
+  }
+  .open-textarea:focus{outline:none;border-color:var(--gold-dark);}
+  .open-textarea:disabled{opacity:.7;}
+
+  .feedback{
+    font-size:13.5px;line-height:1.6;padding:12px 14px;border-radius:8px;margin-top:6px;display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.ok{background:rgba(124,184,143,.1);border:1px solid rgba(124,184,143,.35);}
+  .feedback.no{background:rgba(201,122,107,.1);border:1px solid rgba(201,122,107,.35);}
+  .feedback.warn{background:rgba(201,169,97,.1);border:1px solid rgba(201,169,97,.35);}
+  .attempts-note{font-size:12px;color:var(--text-dim);margin-top:8px;display:none;}
+  .attempts-note.show{display:block;}
+
+  .nav-row{display:flex;justify-content:space-between;margin-top:18px;}
+  .btn{
+    font-family:'Inter',sans-serif;
+    background:transparent;
+    border:1px solid var(--gold-dark);
+    color:var(--gold);
+    padding:10px 20px;
+    border-radius:8px;
+    font-size:14px;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .btn:hover{background:rgba(201,169,97,.1);}
+  .btn:disabled{opacity:.3;cursor:default;}
+  .btn.primary{background:var(--gold);color:#1a1a1a;border-color:var(--gold);}
+  .btn.primary:hover{background:#dab975;}
+
+  .result-card{
+    background:var(--panel);
+    border:1px solid var(--gold-dark);
+    border-radius:12px;
+    padding:32px 24px;
+    text-align:center;
+    display:none;
+  }
+  .result-card.active{display:block;}
+  .result-score{
+    font-family:'Playfair Display',serif;
+    font-size:40px;color:var(--gold);margin:6px 0;
+  }
+  .result-msg{color:var(--text-dim);font-size:14px;margin-bottom:14px;line-height:1.6;}
+  .result-open{color:var(--text-dim);font-size:13.5px;margin-bottom:16px;}
+  .result-breakdown{
+    text-align:left;background:var(--panel2);border-radius:8px;padding:16px 18px;margin:18px 0;font-size:13.5px;
+  }
+  .result-breakdown div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);}
+  .result-breakdown div:last-child{border-bottom:none;}
+  .save-status{font-size:12px;color:var(--text-dim);margin-top:10px;}
+
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:16px;flex-wrap:wrap;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--border);}
+  .dot.done{background:var(--gold-dark);}
+  .dot.current{background:var(--gold);}
+  .dot.open-type{border-radius:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Проверка знаний · The One Bali (Almal)</h1>
+    <div class="subtitle">По итогам встречи с застройщиком Almal Development (29.10.2026) — отель Registry Collection by Wyndham в Нуса-Дуа (Бали)</div>
+    <div class="published">Опубликовано 03.12.2026</div>
+    <div class="blocks-legend">
+      <span class="legend-item">🏝 Проект и локация</span>
+      <span class="legend-item">📈 Управление и доходность</span>
+      <span class="legend-item">🏗 Стройка и документы</span>
+      <span class="legend-item">💰 Цены и оплата</span>
+      <span class="legend-item">💬 Работа с клиентом</span>
+    </div>
+  </header>
+
+  <div class="login-card" id="loginScreen">
+    <h2>Введите email, чтобы начать</h2>
+    <div class="login-hint">14 вопросов (12 закрытых + 2 открытых с AI-оценкой) · ориентировочно 12–15 минут.<br>По email считаются попытки прохождения и сохраняется статистика.<br>С 3-й попытки правильные ответы подсвечиваются сразу.</div>
+    <input type="email" class="login-input" id="emailInput" placeholder="you@legion.com" autocomplete="email">
+    <div class="login-error" id="loginError">Введите корректный email.</div>
+    <button class="btn primary" id="startBtn" onclick="startQuiz()" style="width:100%;">Начать проверку</button>
+  </div>
+
+  <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">Вопрос 1 из 15</div>
+  <div class="dots" id="dots"></div>
+
+  <div id="quizArea"></div>
+
+  <div class="result-card" id="resultCard">
+    <div class="q-type">Результат</div>
+    <div class="result-score" id="resultScore">0 / 13</div>
+    <div class="result-msg" id="resultMsg"></div>
+    <div class="result-open" id="resultOpen"></div>
+    <div class="result-breakdown" id="resultBreakdown"></div>
+    <div class="result-breakdown" id="wrongQuestionsBox" style="display:none;"></div>
+    <button class="btn primary" onclick="restartQuiz()">Пройти ещё раз</button>
+    <div class="save-status" id="saveStatus"></div>
+  </div>
+</div>
+
+<script>
+// ====== ИНФРАСТРУКТУРА (тот же воркер и та же таблица, что и остальные тесты) ======
+const AI_PROXY_URL = "https://biom-quiz-proxy.legionrealestate95.workers.dev";
+const STATS_URL = "https://script.google.com/macros/s/AKfycbwgCDWwGVDCy020Y0OpQPiDG9PZ2mKCD55V6hHA-bB3Z1H4SEsBhZWkLvoB8O7NKQCZ/exec";
+const QUIZ_NAME = "The One Bali (Almal, Нуса-Дуа)";
+
+const questions = [
+ {
+  "kind": "closed",
+  "block": "🏝 Проект и локация",
+  "type": "Вопрос",
+  "title": "Кто такой Almal Development и какие у него проекты?",
+  "context": "",
+  "options": [
+   "Балийский застройщик, The One Bali — его первый проект",
+   "Застройщик из Дубая (4 года на рынке): сданы виллы в La Mer South, строит отель The Unexpected в Рас-эль-Хайме, на Бали — The One Bali",
+   "Гостиничный оператор Wyndham, который сам строит отели",
+   "Фонд из Сингапура, который покупает готовые отели"
+  ],
+  "correct": 1,
+  "explain": "Almal Development работает в Дубае около 4 лет. Первый проект — сданные пятикомнатные виллы в La Mer South (около $25 млн каждая). Второй — пятизвёздочный отель под ибицким брендом The Unexpected в Рас-эль-Хайме, рядом с первым казино в Эмиратах. Третий — The One Bali в Нуса-Дуа. (Афина, Almal, 29.10.2026, @11:51)"
+ },
+ {
+  "kind": "closed",
+  "block": "🏝 Проект и локация",
+  "type": "Вопрос",
+  "title": "Где находится The One Bali и что рядом?",
+  "context": "",
+  "options": [
+   "Чангу, первая линия, свой пляж",
+   "Убуд, в джунглях, 40 минут до океана",
+   "Нуса-Дуа, около 500 м до океана, в окружении леса; рядом Kempinski, Ritz-Carlton, Hilton, Mulia, St. Regis; своего пляжа нет, гостей возят к морю на багги",
+   "Семиньяк, 100 м до океана, собственный бич-клаб"
+  ],
+  "correct": 2,
+  "explain": "Нуса-Дуа — спокойный престижный район без трафика Чангу и Семиньяка. До океана около 500 м, ближайший бич-клаб — Kano Resort. Соседи — пятизвёздочные отели (Kempinski, Ritz-Carlton, Hilton, Mulia, St. Regis), рядом гольф-клуб Bukit Pandawa. Аэропорт 25–30 минут, пляж Меласти около 15 минут, другие пляжи 3–10 минут. Своего пляжа нет: гостей будут возить на багги. (Афина, Almal, 29.10.2026, @12:30–15:30 и @31:13)"
+ },
+ {
+  "kind": "closed",
+  "block": "🏝 Проект и локация",
+  "type": "Вопрос",
+  "title": "Что входит в проект The One Bali?",
+  "context": "",
+  "options": [
+   "40 вилл с бассейнами, больше ничего",
+   "88 вилл и 24 таунхауса без общей инфраструктуры",
+   "Одна башня на 300 апартаментов",
+   "154 юнита на участке 10 000 м²: блок A (24 юнита), блок B (88 юнитов) со студиями, 1BR и 2BR, двухспальные виллы с видом на лес и 30 таунхаусов с бассейнами и видом на океан"
+  ],
+  "correct": 3,
+  "explain": "Участок 10 000 м², застроенная площадь 13 100 м², всего 154 юнита. Отельные блоки A (24 юнита) и B (88 юнитов): студии, 1BR и 2BR. Плюс двухспальные виллы G+1 с видом на лес и 30 таунхаусов с приватными бассейнами и видом на океан. Инфраструктура: общий бассейн с пул-баром, ресторан и бар на крыше блока B, лобби, спортзал, спа и сауна. (Афина, Almal, 29.10.2026, @17:00–19:30)"
+ },
+ {
+  "kind": "closed",
+  "block": "📈 Управление и доходность",
+  "type": "Вопрос",
+  "title": "Что значит «Registry Collection by Wyndham» в этом проекте?",
+  "context": "",
+  "options": [
+   "Это пятизвёздочная линейка Wyndham (около 25 отелей в мире): Wyndham даёт стандарты, обучение персонала и доступ к базе гостей, а управляет сам застройщик через Magical Bali Villas",
+   "Wyndham купил проект и сам управляет отелем",
+   "Wyndham гарантирует доходность 12%",
+   "Это просто название, без договора с Wyndham"
+  ],
+  "correct": 0,
+  "explain": "У Wyndham около 9000 отелей, в линейке Registry Collection — около 25 партнёров. Договор о партнёрстве — на 23 года. Wyndham не управляет отелем: даёт стандарты, обучает персонал и открывает доступ к своей базе гостей. Управлять будет компания застройщика Magical Bali Villas. Какой именно документ подписан с Wyndham (договор о сотрудничестве или о намерениях), менеджер обещала уточнить. (Афина, Almal, 29.10.2026, @16:20; @47:20–50:30)"
+ },
+ {
+  "kind": "closed",
+  "block": "🏗 Стройка и документы",
+  "type": "Вопрос",
+  "title": "С кем клиент подписывает договор при покупке?",
+  "context": "",
+  "options": [
+   "С Wyndham",
+   "С Almal Development в Дубае",
+   "С Magical Bali Villas — балийской компанией владельцев Almal (Дмитрий и Александр Старовойтовы); она же будет управлять отелем",
+   "Напрямую с владельцем земли"
+  ],
+  "correct": 2,
+  "explain": "Юридически проект на Бали ведёт Magical Bali Villas, она принадлежит владельцу Almal Дмитрию Старовойтову и его отцу Александру. Все договоры с покупателями оформляются с ней, и управлять отелем будет тоже она — по стандартам Wyndham. (Афина, Almal, 29.10.2026, @49:06)"
+ },
+ {
+  "kind": "closed",
+  "block": "🏗 Стройка и документы",
+  "type": "Вопрос",
+  "title": "Какой срок лизхолда реально прописан в договоре?",
+  "context": "",
+  "options": [
+   "33 года плюс 15 лет, всё в договоре",
+   "25 лет (до 2050 года); ещё 8 лет согласованы с владельцем земли на словах и в договор пока не входят. После стройки остаётся около 22 лет работы отеля",
+   "Фрихолд",
+   "99 лет"
+  ],
+  "correct": 1,
+  "explain": "Земля взята в лизхолд на 25 лет, договор до 2050 года. Ещё 8 лет согласованы с владельцами земли, но документа нет, поэтому в договор их не пишут: обещают допсоглашение после оформления. Строительство занимает около 3 лет, значит на работу отеля по договору остаётся около 22 лет. Сама менеджер советует предлагать клиентам именно 22 года. Дальше возможно продление ещё на 15 лет за 8% от стоимости юнита на дату продления — это платит инвестор. (Афина, Almal, 29.10.2026, @19:40–20:30; @34:44–41:46)"
+ },
+ {
+  "kind": "closed",
+  "block": "🏗 Стройка и документы",
+  "type": "Вопрос",
+  "title": "Какой статус стройки и сроки назвали на встрече 29.10.2026?",
+  "context": "",
+  "options": [
+   "Объект сдан, работает",
+   "Сдача в 1 квартале 2027, всё по графику",
+   "Стройка не начата, PBG ожидается в 2027",
+   "PBG получен около двух недель назад, начаты земляные работы; сдача — 4 квартал 2028 (раньше обещали 1 квартал 2027, перенос из-за PBG)"
+  ],
+  "correct": 3,
+  "explain": "Год ждали PBG; получили за 1,5–2 недели до встречи и сразу завели технику, идут земляные работы, через несколько недель — заливка подиума. Сдача перенесена с 1 кв. 2027 на 4 кв. 2028 из-за задержки PBG. Генподрядчик — Atmosphere Group. Обещают ежемесячные отчёты по стройке. (Афина, Almal, 29.10.2026, @23:30 и @41:55–43:00)"
+ },
+ {
+  "kind": "closed",
+  "block": "🏗 Стройка и документы",
+  "type": "Вопрос",
+  "title": "Какие документы и данные есть по проекту?",
+  "context": "",
+  "options": [
+   "PBG получен, земля «розовой» зоны (туризм, отели), due diligence есть и обновляется под новый PBG, анализ рынка делали CoStar и Colliers",
+   "Только рендеры",
+   "Земля жёлтой зоны, PBG не нужен",
+   "Due diligence не делали, анализ рынка сделал Wyndham"
+  ],
+  "correct": 0,
+  "explain": "PBG получен (можно показывать клиентам). Зонирование земли — розовое, под туризм и отели. Due diligence есть, юрист обновляет его под новый PBG в течение месяца. Анализ рынка для модели делали CoStar и Colliers. (Афина, Almal, 29.10.2026, @23:30; @33:02; @45:20–46:52)"
+ },
+ {
+  "kind": "closed",
+  "block": "💰 Цены и оплата",
+  "type": "Вопрос",
+  "title": "Какие стартовые цены назвали на встрече?",
+  "context": "",
+  "options": [
+   "Студия 36 м² от $101 тыс., 1BR 68,8 м² $180 тыс., 2BR ~92 м² $239 тыс., таунхаус 72 м² с видом на океан $281 тыс., вилла 2BR 110 м² $476 тыс.",
+   "Студия от $150 тыс., 1BR $250 тыс., вилла $1 млн",
+   "Все юниты по $180 тыс.",
+   "Студия $80 тыс., таунхаус $200 тыс., вилла $300 тыс."
+  ],
+  "correct": 0,
+  "explain": "Цены от: студия 36–37 м² — $101 тыс.; 1BR 68,8 м² — $180 320; 2BR около 92 м² — $239 тыс. (сейчас нет в продаже, но можно запросить); таунхаус 72 м² с видом на океан — $281 тыс.; вилла 2BR 110 м² с видом на лес — $476 тыс. Кухня со всей техникой входит в цену. В продажу выпущено 15 юнитов, после получения PBG ожидают рост цен. Продано около 20% проекта. (Афина, Almal, 29.10.2026, @21:00–23:30; @44:50)"
+ },
+ {
+  "kind": "closed",
+  "block": "💰 Цены и оплата",
+  "type": "Вопрос",
+  "title": "Какой план оплаты?",
+  "context": "",
+  "options": [
+   "100% сразу",
+   "10% сейчас, 90% после сдачи",
+   "Первый взнос 25%, дальше по 12,5% каждые 3 месяца до сдачи; застройщик обещал в течение месяца привязать платежи к этапам стройки",
+   "50/50: половина сейчас, половина через год"
+  ],
+  "correct": 2,
+  "explain": "Первый взнос 25%, затем 12,5% каждые 3 месяца до завершения. По запросу Legion застройщик обещал примерно за месяц привязать платежи к этапам стройки (график готовит подрядчик Atmosphere Group). (Афина, Almal, 29.10.2026, @23:30; @43:12–44:46)"
+ },
+ {
+  "kind": "closed",
+  "block": "📈 Управление и доходность",
+  "type": "Вопрос",
+  "title": "Как застройщик считает доходность 1BR за $180 тыс.?",
+  "context": "",
+  "options": [
+   "Гарантированные 12% по договору",
+   "Доходность не считали",
+   "$100 за ночь, загрузка 90%, 20% годовых",
+   "Без гарантии: $194 за ночь в первый год, загрузка 65%, доход около $46 тыс., расходы около 46% (букинг 16%, управление 15%, налог 10% и др.), чистыми около $22 тыс. — примерно 12% годовых, выплаты раз в квартал"
+  ],
+  "correct": 3,
+  "explain": "ROI не гарантирован, это прогноз. Для 1BR 68,8 м²: средняя цена ночи в первый год $194, загрузка 65%, выручка около $46 тыс. в год. Расходы — около 46%: комиссия площадок 16%, коммунальные и госсборы, персонал, маркетинг, управление 15%, налог 10%. Итог около $22 тыс., примерно 12% годовых. Выплаты раз в квартал на счёт в любой стране, всё видно в приложении The One by Almal. (Афина, Almal, 29.10.2026, @25:00–29:30)"
+ },
+ {
+  "kind": "closed",
+  "block": "📈 Управление и доходность",
+  "type": "Вопрос",
+  "title": "Может ли владелец жить в своём юните?",
+  "context": "",
+  "options": [
+   "Да, без ограничений",
+   "Только до двух недель в году; всё остальное время юнит сдаётся в отельном пуле",
+   "Нет, совсем нельзя",
+   "Да, до 6 месяцев в году"
+  ],
+  "correct": 1,
+  "explain": "Это чисто инвестиционный отельный проект: владелец может жить в своём юните только две недели в году, остальное время юнит сдаётся. (Афина, Almal, 29.10.2026, @25:30)"
+ },
+ {
+  "kind": "open",
+  "block": "💬 Работа с клиентом",
+  "type": "Открытый вопрос",
+  "title": "Клиент говорит: «12% годовых в пятизвёздочном отеле под Wyndham — звучит отлично. Это надёжно?» Что вы ответите, опираясь на факты со встречи?",
+  "context": "Дайте развёрнутый ответ клиенту (3–5 предложений).",
+  "rubric": "Критерии хорошего ответа: (1) честно говорит, что 12% — прогноз застройщика, не гарантия; (2) объясняет, на чём он построен: $194 за ночь в первый год при загрузке 65%, расходы около 46% (букинг 16%, управление 15%, налог 10%), чистыми около $22 тыс. на 1BR за $180 тыс.; (3) называет риск: на встрече эксперты Legion сомневались в цене $194 — у конкурентов рядом юниты 40–45 м² считают около $100 за ночь, а проект молодой, не уровня Ritz-Carlton или Mulia; (4) объясняет роль Wyndham: даёт стандарты и базу гостей, но управляет сам застройщик (Magical Bali Villas), тип договора с Wyndham уточняется; (5) предлагает консервативный расчёт и проверку (финмодель, due diligence, документ о партнёрстве с Wyndham). Снижает балл: обещание гарантированной доходности, выдуманные цифры, подача Wyndham как управляющей компании. Шкала 0-3, проходной балл 2."
+ },
+ {
+  "kind": "open",
+  "block": "💬 Работа с клиентом",
+  "type": "Открытый вопрос",
+  "title": "Клиент говорит: «Мне сказали, что там лизхолд 33 года плюс продление. Сколько я реально буду владеть и что будет, если продление не оформят?» Что вы ответите?",
+  "context": "Дайте развёрнутый ответ клиенту (3–5 предложений).",
+  "rubric": "Критерии хорошего ответа: (1) называет то, что прописано в договоре: лизхолд 25 лет, до 2050 года; после ~3 лет стройки (сдача 4 кв. 2028) — около 22 лет работы отеля; (2) объясняет, что +8 лет согласованы с владельцем земли устно, в договор пока не входят; застройщик обещает допсоглашение, без доплаты от клиента; цифра 33 года — из старой презентации; (3) честно говорит о риске: механизма ответственности, если продление не оформят, пока нет; застройщик на словах допускает возврат денег — это нужно закрепить в документах; (4) упоминает, что дальнейшее продление на 15 лет — за 8% от стоимости юнита на дату продления, платит инвестор; (5) советует считать окупаемость на 22 года и запросить письменные условия. Снижает балл: обещание 33 или 48 лет как гарантированных, выдуманные цифры. Шкала 0-3, проходной балл 2."
+ }
+];
+
+let current = 0;
+let selectedAnswers = new Array(questions.length).fill(null);
+let firstSelectedAnswers = new Array(questions.length).fill(null);
+let attemptsCount = new Array(questions.length).fill(0);
+let revealed = new Array(questions.length).fill(false);
+let openAnswers = new Array(questions.length).fill(null);
+let openScores = new Array(questions.length).fill(null);
+let openFeedbacks = new Array(questions.length).fill(null);
+let openAnswered = new Array(questions.length).fill(false);
+
+let userEmail = "";
+let attemptNumber = 1;
+let revealMode = false;
+
+const loginScreen = document.getElementById('loginScreen');
+const progressBar = document.getElementById('progressBar');
+const progressLabel = document.getElementById('progressLabel');
+const quizArea = document.getElementById('quizArea');
+const progressFill = document.getElementById('progressFill');
+const dotsEl = document.getElementById('dots');
+const resultCard = document.getElementById('resultCard');
+
+function isValidEmail(v){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+}
+
+async function startQuiz(){
+  const emailInput = document.getElementById('emailInput');
+  const err = document.getElementById('loginError');
+  const email = emailInput.value.trim().toLowerCase();
+
+  if(!isValidEmail(email)){
+    err.classList.add('show');
+    return;
+  }
+  err.classList.remove('show');
+  userEmail = email;
+
+  const startBtn = document.getElementById('startBtn');
+  startBtn.disabled = true;
+  startBtn.textContent = 'Загружаю…';
+
+  try{
+    const res = await fetch(STATS_URL + '?email=' + encodeURIComponent(userEmail) + '&quiz=' + encodeURIComponent(QUIZ_NAME));
+    const data = await res.json();
+    attemptNumber = (data.attempts || 0) + 1;
+  } catch(e2){
+    attemptNumber = 1;
+  }
+
+  revealMode = attemptNumber >= 3;
+
+  loginScreen.style.display = 'none';
+  progressBar.style.display = 'block';
+  progressLabel.style.display = 'block';
+
+  renderQuestion();
+}
+
+function buildDots(){
+  dotsEl.innerHTML = '';
+  questions.forEach((q,i)=>{
+    const d = document.createElement('div');
+    const isDone = q.kind === 'open' ? openAnswered[i] : selectedAnswers[i]!==null;
+    d.className = 'dot' + (q.kind === 'open' ? ' open-type' : '') + (isDone ? ' done' : '') + (i===current ? ' current':'');
+    dotsEl.appendChild(d);
+  });
+}
+
+function updateProgress(){
+  progressFill.style.width = ((current+1)/questions.length*100) + '%';
+  progressLabel.textContent = 'Вопрос ' + (current+1) + ' из ' + questions.length;
+  buildDots();
+}
+
+function renderQuestion(){
+  quizArea.innerHTML = '';
+  resultCard.classList.remove('active');
+  const q = questions[current];
+  if(q.kind === 'open'){ renderOpenQuestion(q); } else { renderClosedQuestion(q); }
+  updateProgress();
+}
+
+function buildNavRow(){
+  const nav = document.createElement('div');
+  nav.className = 'nav-row';
+  const prevBtn = document.createElement('button');
+  prevBtn.className = 'btn';
+  prevBtn.textContent = '← Назад';
+  prevBtn.disabled = current===0;
+  prevBtn.onclick = ()=>{ current--; renderQuestion(); };
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'btn primary';
+  nextBtn.id = 'nextBtn';
+  nextBtn.textContent = current===questions.length-1 ? 'Завершить' : 'Далее →';
+  nextBtn.onclick = ()=>{
+    if(current===questions.length-1){ showResults(); }
+    else { current++; renderQuestion(); }
+  };
+  nav.appendChild(prevBtn);
+  nav.appendChild(nextBtn);
+  return nav;
+}
+
+function renderClosedQuestion(q){
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const tag = document.createElement('div');
+  tag.className = 'block-tag';
+  tag.textContent = q.block;
+  card.appendChild(tag);
+
+  const qtype = document.createElement('div');
+  qtype.className = 'q-type';
+  qtype.textContent = q.type + ' · Вопрос ' + (current+1) + ' из ' + questions.length;
+  card.appendChild(qtype);
+
+  const title = document.createElement('div');
+  title.className = 'q-title';
+  title.textContent = q.title;
+  card.appendChild(title);
+
+  if(q.context){
+    const ctx = document.createElement('div');
+    ctx.className = 'q-context';
+    ctx.textContent = q.context;
+    card.appendChild(ctx);
+  }
+
+  const opts = document.createElement('div');
+  opts.className = 'options';
+  q.options.forEach((optText, idx)=>{
+    const b = document.createElement('button');
+    b.className = 'option';
+    b.textContent = optText;
+    b.onclick = ()=>handleAnswer(idx);
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+  fb.id = 'feedback';
+  card.appendChild(fb);
+
+  const note = document.createElement('div');
+  note.className = 'attempts-note';
+  note.id = 'attemptsNote';
+  card.appendChild(note);
+
+  card.appendChild(buildNavRow());
+  quizArea.appendChild(card);
+
+  if(selectedAnswers[current]!==null){ restoreClosedState(); }
+  document.getElementById('nextBtn').disabled = selectedAnswers[current]===null;
+}
+
+function renderOpenQuestion(q){
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const tag = document.createElement('div');
+  tag.className = 'block-tag';
+  tag.textContent = q.block;
+  card.appendChild(tag);
+
+  const qtype = document.createElement('div');
+  qtype.className = 'q-type';
+  qtype.textContent = q.type + ' · Вопрос ' + (current+1) + ' из ' + questions.length;
+  card.appendChild(qtype);
+
+  const title = document.createElement('div');
+  title.className = 'q-title';
+  title.textContent = q.title;
+  card.appendChild(title);
+
+  if(q.context){
+    const ctx = document.createElement('div');
+    ctx.className = 'q-context';
+    ctx.textContent = q.context;
+    card.appendChild(ctx);
+  }
+
+  const ta = document.createElement('textarea');
+  ta.className = 'open-textarea';
+  ta.id = 'openInput';
+  ta.placeholder = 'Напишите ответ клиенту здесь…';
+  if(openAnswers[current]) ta.value = openAnswers[current];
+  card.appendChild(ta);
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'btn primary';
+  checkBtn.id = 'checkBtn';
+  checkBtn.textContent = 'Проверить ответ (AI)';
+  checkBtn.onclick = checkOpenAnswer;
+  card.appendChild(checkBtn);
+
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+  fb.id = 'feedback';
+  card.appendChild(fb);
+
+  card.appendChild(buildNavRow());
+  quizArea.appendChild(card);
+
+  if(openAnswered[current]){
+    ta.disabled = true;
+    checkBtn.style.display = 'none';
+    const fbEl = document.getElementById('feedback');
+    if(openScores[current] !== null){
+      fbEl.className = 'feedback show ' + (openScores[current] >= 2 ? 'ok' : 'warn');
+      fbEl.innerHTML = '<b>Оценка AI: ' + openScores[current] + '/3</b><br>' + openFeedbacks[current];
+    } else {
+      fbEl.className = 'feedback show warn';
+      fbEl.textContent = openFeedbacks[current] || 'Не оценено автоматически.';
+    }
+  }
+  document.getElementById('nextBtn').disabled = !openAnswered[current];
+}
+
+function handleAnswer(idx){
+  const q = questions[current];
+  const optButtons = document.querySelectorAll('.option');
+  const isCorrect = idx === q.correct;
+
+  if(selectedAnswers[current]===null || !revealed[current]){
+    attemptsCount[current]++;
+  }
+  if(firstSelectedAnswers[current]===null){
+    firstSelectedAnswers[current] = idx;
+  }
+  selectedAnswers[current] = idx;
+
+  const fb = document.getElementById('feedback');
+  const note = document.getElementById('attemptsNote');
+
+  if(isCorrect){
+    optButtons[idx].classList.add('correct');
+    optButtons.forEach((b,i)=>{ if(i!==idx) b.disabled = true; });
+    fb.className = 'feedback show ok';
+    fb.textContent = '✓ Верно. ' + q.explain;
+    revealed[current] = true;
+  } else {
+    optButtons[idx].classList.add('incorrect');
+    optButtons[idx].disabled = true;
+
+    if(attemptsCount[current] >= 3 || revealMode){
+      optButtons[q.correct].classList.add('correct');
+      optButtons.forEach(b=>b.disabled = true);
+      fb.className = 'feedback show ok';
+      fb.textContent = '✓ Правильный ответ выделен. ' + q.explain;
+      revealed[current] = true;
+    } else {
+      fb.className = 'feedback show no';
+      fb.textContent = 'Не совсем. Попробуйте ещё раз.';
+      note.className = 'attempts-note show';
+      note.textContent = 'Попытка ' + attemptsCount[current] + ' из 3';
+    }
+  }
+
+  document.getElementById('nextBtn').disabled = false;
+  buildDots();
+}
+
+function restoreClosedState(){
+  const q = questions[current];
+  const optButtons = document.querySelectorAll('.option');
+  const fb = document.getElementById('feedback');
+  const note = document.getElementById('attemptsNote');
+  const chosen = selectedAnswers[current];
+
+  if(revealed[current]){
+    optButtons[q.correct].classList.add('correct');
+    optButtons.forEach(b=>b.disabled = true);
+    fb.className = 'feedback show ok';
+    fb.textContent = (chosen===q.correct ? '✓ Верно. ' : '✓ Правильный ответ выделен. ') + q.explain;
+  } else if(chosen!==null){
+    optButtons[chosen].classList.add('incorrect');
+    optButtons[chosen].disabled = true;
+    fb.className = 'feedback show no';
+    fb.textContent = 'Не совсем. Попробуйте ещё раз.';
+    note.className = 'attempts-note show';
+    note.textContent = 'Попытка ' + attemptsCount[current] + ' из 3';
+  }
+}
+
+async function checkOpenAnswer(){
+  const q = questions[current];
+  const ta = document.getElementById('openInput');
+  const text = ta.value.trim();
+  if(!text){
+    alert('Сначала напишите ответ.');
+    return;
+  }
+  openAnswers[current] = text;
+
+  const btn = document.getElementById('checkBtn');
+  btn.disabled = true;
+  btn.textContent = 'Проверяю…';
+
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback show warn';
+  fb.textContent = 'Отправляю ответ на AI-проверку…';
+
+  try{
+    const promptText = "Ты проверяешь открытый ответ брокера в тесте по проекту The One Bali Registry Collection by Wyndham (застройщик Almal Development, Нуса-Дуа, Бали), Legion Real Estate.\n\n" +
+      q.rubric + "\n\n" +
+      'Ответ брокера:\n"""\n' + text + '\n"""\n\n' +
+      'Оцени ответ по критериям выше. Верни ТОЛЬКО JSON без markdown-разметки и без преамбулы, в формате:\n' +
+      '{"score": число от 0 до 3, "passed": true или false (true если score >= 2), "feedback": "короткий комментарий на русском 2-3 предложения — что засчитано, чего не хватает или что стоит поправить"}';
+
+    const response = await fetch(AI_PROXY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: [ { role: "user", content: promptText } ]
+      })
+    });
+    const data = await response.json();
+    const textBlock = data.content.find(b => b.type === "text");
+    const cleaned = textBlock.text.replace(/```json|```/g, "").trim();
+    const parsed = JSON.parse(cleaned);
+
+    openScores[current] = parsed.score;
+    openFeedbacks[current] = parsed.feedback;
+    openAnswered[current] = true;
+
+    fb.className = 'feedback show ' + (parsed.score >= 2 ? 'ok' : 'warn');
+    fb.innerHTML = '<b>Оценка AI: ' + parsed.score + '/3</b><br>' + parsed.feedback;
+
+    ta.disabled = true;
+    btn.style.display = 'none';
+    document.getElementById('nextBtn').disabled = false;
+    buildDots();
+  } catch(err){
+    fb.className = 'feedback show no';
+    fb.textContent = 'Не получилось проверить автоматически (возможно, страница открыта не с GitHub Pages, где настроен доступ). Ответ сохранён — можно продолжить дальше.';
+    btn.disabled = false;
+    btn.textContent = 'Проверить ответ (AI)';
+    openAnswered[current] = true;
+    openScores[current] = null;
+    openFeedbacks[current] = 'Не оценено автоматически — требуется ручная проверка.';
+    document.getElementById('nextBtn').disabled = false;
+    buildDots();
+  }
+}
+
+async function showResults(){
+  quizArea.innerHTML = '';
+  resultCard.classList.add('active');
+
+  let firstTryCount = 0;
+  let closedTotal = 0;
+  let openTotal = 0;
+  let openMax = 0;
+  const blockStats = {};
+
+  questions.forEach((q,i)=>{
+    if(!blockStats[q.block]) blockStats[q.block] = {total:0, firstTry:0};
+    if(q.kind === 'closed'){
+      closedTotal++;
+      blockStats[q.block].total++;
+      const gotFirstTry = attemptsCount[i]===1 && selectedAnswers[i]===q.correct;
+      if(gotFirstTry) firstTryCount++;
+      if(gotFirstTry) blockStats[q.block].firstTry++;
+    } else {
+      openMax += 3;
+      if(openScores[i] !== null) openTotal += openScores[i];
+    }
+  });
+
+  document.getElementById('resultScore').textContent = firstTryCount + ' / ' + closedTotal;
+
+  const pct = Math.round(firstTryCount/closedTotal*100);
+  let msg = '';
+  if(pct >= 85) msg = 'Отличный результат по закрытым вопросам.';
+  else if(pct >= 60) msg = 'Хороший результат, но есть темы, которые стоит повторить.';
+  else msg = 'Стоит ещё раз пройти материал по проекту — многое ещё не закрепилось.';
+  document.getElementById('resultMsg').textContent = 'С первой попытки правильно: ' + firstTryCount + ' из ' + closedTotal + ' (' + pct + '%). ' + msg;
+  document.getElementById('resultOpen').textContent = 'По открытым вопросам: ' + openTotal + ' из ' + openMax + ' баллов (AI-оценка).';
+
+  const breakdown = document.getElementById('resultBreakdown');
+  breakdown.innerHTML = '';
+  Object.keys(blockStats).forEach(block=>{
+    const s = blockStats[block];
+    if(s.total === 0) return;
+    const row = document.createElement('div');
+    row.innerHTML = '<span>' + block + '</span><span>' + s.firstTry + ' / ' + s.total + '</span>';
+    breakdown.appendChild(row);
+  });
+
+  progressFill.style.width = '100%';
+  progressLabel.textContent = 'Готово';
+
+  // ---- Детализация по каждому вопросу: что ответили, с какой попытки, где ошиблись ----
+  const questionDetails = questions.map((q,i)=>{
+    if(q.kind === 'closed'){
+      const chosenIdx = selectedAnswers[i];
+      const firstIdx = firstSelectedAnswers[i];
+      const gotFirstTry = attemptsCount[i]===1 && chosenIdx===q.correct;
+      return {
+        num: i+1,
+        block: q.block,
+        title: q.title,
+        type: 'closed',
+        correctFirstTry: gotFirstTry,
+        attempts: attemptsCount[i],
+        chosenAnswer: chosenIdx!==null ? q.options[chosenIdx] : '',
+        firstWrongAnswer: (firstIdx!==null && firstIdx!==q.correct) ? q.options[firstIdx] : '',
+        correctAnswer: q.options[q.correct]
+      };
+    } else {
+      return {
+        num: i+1,
+        block: q.block,
+        title: q.title,
+        type: 'open',
+        score: openScores[i],
+        answer: openAnswers[i] || '',
+        feedback: openFeedbacks[i] || ''
+      };
+    }
+  });
+
+  // Вопрос считается "проблемным", если закрытый не взят с первой попытки,
+  // либо открытый оценён ниже проходного балла (или не оценён вовсе)
+  const wrongDetails = questionDetails.filter(d =>
+    (d.type === 'closed' && !d.correctFirstTry) ||
+    (d.type === 'open' && (d.score === null || d.score < 2))
+  );
+  const wrongQuestionsSummary = wrongDetails
+    .map(d => {
+      if(d.type === 'closed'){
+        return 'Вопрос ' + d.num + ' (' + d.block + '): ' + d.title +
+          ' — выбран неверный ответ: «' + d.firstWrongAnswer + '»' +
+          ' (правильный: «' + d.correctAnswer + '»)';
+      } else {
+        return 'Вопрос ' + d.num + ' (' + d.block + '): ' + d.title +
+          ' — ответ брокера: «' + d.answer + '»' +
+          ' (оценка AI: ' + (d.score !== null ? d.score + '/3' : 'не оценено') + ')';
+      }
+    })
+    .join(' || ');
+
+  // Показать список проблемных вопросов прямо на экране результата
+  const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const wrongBox = document.getElementById('wrongQuestionsBox');
+  wrongBox.style.display = 'block';
+  if(wrongDetails.length > 0){
+    wrongBox.innerHTML = '<div style="font-weight:600;color:var(--gold);margin-bottom:8px;">Стоит повторить:</div>' +
+      wrongDetails.map(d => {
+        const extra = d.type === 'closed'
+          ? 'Выбрано неверно: «' + escapeHtml(d.firstWrongAnswer) + '»'
+          : 'Ваш ответ: «' + escapeHtml(d.answer) + '»<br>Оценка AI: ' + (d.score !== null ? d.score + '/3' : 'не оценено');
+        return '<div style="display:block;border-bottom:1px solid var(--border);padding:6px 0;text-align:left;">' +
+          '<b>Вопрос ' + d.num + '</b> · ' + d.block + '<br><span style="color:var(--text-dim);">' + d.title + '</span>' +
+          '<br><span style="color:var(--text-dim);font-size:12.5px;">' + extra + '</span></div>';
+      }).join('');
+  } else {
+    wrongBox.innerHTML = '<div style="color:var(--good);text-align:center;">Ошибок нет — все вопросы закрыты с первой попытки или на проходной балл.</div>';
+  }
+
+  // Save to stats sheet
+  const saveStatus = document.getElementById('saveStatus');
+  saveStatus.textContent = 'Сохраняю результат…';
+  try{
+    const openIdxs = [];
+    questions.forEach((q,i)=>{ if(q.kind==='open') openIdxs.push(i); });
+
+    await fetch(STATS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        email: userEmail,
+        quiz: QUIZ_NAME,
+        attempt: attemptNumber,
+        mcqScore: firstTryCount,
+        mcqPercent: pct,
+        open1Answer: openAnswers[openIdxs[0]] || "",
+        open1Score: openScores[openIdxs[0]] !== null ? openScores[openIdxs[0]] : "",
+        open2Answer: openAnswers[openIdxs[1]] || "",
+        open2Score: openScores[openIdxs[1]] !== null ? openScores[openIdxs[1]] : "",
+        wrongQuestions: wrongQuestionsSummary,
+        questionDetails: JSON.stringify(questionDetails)
+      })
+    });
+    saveStatus.textContent = 'Результат сохранён в статистику.';
+  } catch(e){
+    saveStatus.textContent = 'Не удалось сохранить результат в статистику (соединение). Попробуйте пройти тест ещё раз позже.';
+  }
+}
+
+function restartQuiz(){
+  current = 0;
+  selectedAnswers = new Array(questions.length).fill(null);
+  firstSelectedAnswers = new Array(questions.length).fill(null);
+  attemptsCount = new Array(questions.length).fill(0);
+  revealed = new Array(questions.length).fill(false);
+  openAnswers = new Array(questions.length).fill(null);
+  openScores = new Array(questions.length).fill(null);
+  openFeedbacks = new Array(questions.length).fill(null);
+  openAnswered = new Array(questions.length).fill(false);
+  loginScreen.style.display = 'block';
+  progressBar.style.display = 'none';
+  progressLabel.style.display = 'none';
+  quizArea.innerHTML = '';
+  resultCard.classList.remove('active');
+  dotsEl.innerHTML = '';
+  document.getElementById('startBtn').disabled = false;
+  document.getElementById('startBtn').textContent = 'Начать проверку';
+}
+</script>
+</body>
+</html>
